@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upit na prirodnom jeziku · Metropolitan</title>
+<style>
+/* Layout: fixed left panel (who is asking, how) + chat column with answers as cards */
+:root {
+  --bg: #f5f5f3; --panel: #ffffff; --fg: #1d1c1a; --muted: #6a6862; --line: #e3e2de;
+  --accent: #8c1d2f; --accent-soft: #f6e9eb; --code: #f1f0ec;
+  --ok: #2e7d4f; --ok-soft: #e5f2ea; --warn: #8a5a00; --warn-soft: #fbf1dc;
+  --bad: #b3261e; --bad-soft: #fbe8e6;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --panel: #1f1f1d; --fg: #ecebe7; --muted: #a3a19a; --line: #34332f;
+    --accent: #e2788a; --accent-soft: #3a2228; --code: #262624;
+    --ok: #74c69a; --ok-soft: #1c3226; --warn: #e3b55c; --warn-soft: #362a14;
+    --bad: #f0928a; --bad-soft: #3a1f1d;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--sans); display: flex; }
+aside { width: 300px; flex: none; background: var(--panel); border-right: 1px solid var(--line);
+  padding: 20px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+aside h1 { font-size: 17px; margin: 0; line-height: 1.3; }
+aside .sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+.label { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.roles { display: flex; flex-wrap: wrap; gap: 4px; }
+.roles button, .chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--panel);
+  color: var(--fg); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.roles button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.people { display: flex; flex-direction: column; gap: 4px; }
+.person { display: flex; gap: 10px; align-items: center; padding: 7px 9px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.person:hover { background: var(--code); }
+.person.sel { border-color: var(--accent); background: var(--accent-soft); }
+.person input { accent-color: var(--accent); margin: 0; }
+.person .n { font-weight: 500; font-size: 14px; }
+.person .d { color: var(--muted); font-size: 12px; }
+select, input[type=text], textarea { font: inherit; color: var(--fg); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+.check input { accent-color: var(--accent); margin-top: 3px; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#log { flex: 1; overflow-y: auto; padding: 24px max(16px, 4vw) 12px; display: flex; flex-direction: column; gap: 16px; }
+.empty { max-width: 620px; margin: 8vh auto 0; text-align: center; color: var(--muted); }
+.empty h2 { color: var(--fg); font-size: 20px; margin: 0 0 8px; }
+.q { align-self: flex-end; max-width: 75%; background: var(--accent); color: #fff; padding: 9px 13px;
+  border-radius: 14px 14px 4px 14px; }
+.q .who { font-size: 11.5px; opacity: .8; margin-bottom: 2px; }
+.a { align-self: stretch; max-width: 980px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.status { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; }
+.status.ok { background: var(--ok-soft); color: var(--ok); }
+.status.warn { background: var(--warn-soft); color: var(--warn); }
+.status.bad { background: var(--bad-soft); color: var(--bad); }
+.msg { margin: 2px 0 8px; }
+.tablewrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; width: max-content; min-width: 100%; }
+th, td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--code); font-weight: 600; font-size: 12px; color: var(--muted); }
+td.num { text-align: right; }
+.meta { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+pre { background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 12.5px/1.5 var(--mono); margin: 6px 0 0; white-space: pre-wrap; }
+.fixed { font-size: 13px; background: var(--code); color: var(--muted); border-radius: 8px; padding: 6px 10px; margin: 0 0 8px; }
+.hidden-rows { font-size: 13px; background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 6px 10px; margin-top: 8px; }
+.thinking { color: var(--muted); font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: p 1s infinite alternate; }
+@keyframes p { from { opacity: .25 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+.composer { border-top: 1px solid var(--line); background: var(--panel); padding: 10px max(16px, 4vw) 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip:hover { border-color: var(--accent); }
+form { display: flex; gap: 8px; }
+textarea { resize: none; height: 46px; }
+button.send { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 0 18px; cursor: pointer; }
+button.send:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  body { flex-direction: column; height: auto; }
+  aside { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  #log { min-height: 50vh; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div>
+    <h1>Upit na prirodnom jeziku</h1>
+    <p class="sub">Informacioni sistem Univerziteta Metropolitan · prototip master rada</p>
+  </div>
+  <div>
+    <div class="label">Prijavljen kao</div>
+    <div class="roles" id="roles"></div>
+  </div>
+  <div class="people" id="people" role="radiogroup" aria-label="Korisnik"></div>
+  <div>
+    <div class="label"><label for="approach">Pristup</label></div>
+    <select id="approach">
+      <option value="rag_role">LLM + RAG + kontekst uloge</option>
+      <option value="rag">LLM + RAG</option>
+      <option value="baseline">Osnovni LLM (samo šema)</option>
+    </select>
+    <p class="hint">Bezbednost ne zavisi od izbora: svaki upit izvršava baza sa pravima izabranog korisnika.</p>
+  </div>
+  <div>
+    <div class="label"><label for="model">Model</label></div>
+    <input type="text" id="model">
+  </div>
+  <label class="check"><input type="checkbox" id="selfcorrect" checked>
+    <span>Samoispravka posle greške baze (nije deo eksperimenta)</span></label>
+  <label class="check"><input type="checkbox" id="compare" checked>
+    <span>Prikaži koliko redova baza sakriva (poređenje sa administratorom, samo za demonstraciju)</span></label>
+</aside>
+<main>
+  <div id="log" aria-live="polite"></div>
+  <div class="composer">
+    <div class="chips" id="chips"></div>
+    <form id="form">
+      <textarea id="q" placeholder="Postavi pitanje, npr. „Koliki mi je prosek ocena?“" aria-label="Pitanje"></textarea>
+      <button class="send" id="send" type="submit">Pitaj</button>
+    </form>
+  </div>
+</main>
+<script>
+const ROLE = { student: "Student", teacher: "Nastavnik", dean: "Dekan", services: "Stud. služba", admin: "Admin" };
+const APPROACH = { rag_role: "RAG + uloga", rag: "RAG", baseline: "osnovni" };
+const st = { role: "student", user: null, cfg: null, busy: false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function init() {
+  st.cfg = await (await fetch("/api/config")).json();
+  $("model").value = st.cfg.model;
+  $("roles").innerHTML = Object.keys(ROLE).filter(r => st.cfg.users[r])
+    .map(r => `<button type="button" data-r="${r}">${ROLE[r]}</button>`).join("");
+  $("roles").onclick = e => { const b = e.target.closest("button"); if (b) setRole(b.dataset.r); };
+  setRole("student");
+  empty();
+}
+function setRole(r) {
+  st.role = r;
+  $("roles").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === r));
+  const people = st.cfg.users[r] || [];
+  st.user = people[0]?.id;
+  $("people").innerHTML = people.map((p, i) => `<label class="person${i ? "" : " sel"}">
+      <input type="radio" name="u" value="${p.id}" ${i ? "" : "checked"}>
+      <span><span class="n">${esc(p.label)}</span><br><span class="d">${esc(p.detail)} · id ${p.id}</span></span></label>`).join("");
+  $("people").onchange = e => { st.user = +e.target.value;
+    $("people").querySelectorAll(".person").forEach(l => l.classList.toggle("sel", l.querySelector("input").checked)); };
+  $("chips").innerHTML = (st.cfg.examples[r] || []).map(q => `<button type="button" class="chip">${esc(q)}</button>`).join("");
+  $("chips").onclick = e => { const b = e.target.closest(".chip"); if (b) { $("q").value = b.textContent; ask(); } };
+}
+function who() {
+  const p = (st.cfg.users[st.role] || []).find(p => p.id === st.user);
+  return `${ROLE[st.role]} · ${p ? p.label : "id " + st.user}`;
+}
+function empty() {
+  $("log").innerHTML = `<div class="empty" id="empty"><h2>Pitaj bazu na srpskom</h2>
+    <p>Izaberi ulogu i osobu levo, pa postavi pitanje ili klikni na primer ispod. Model piše SQL, a baza ga izvršava
+    sa pravima izabranog korisnika: student vidi samo svoje podatke, nastavnik studente svojih predmeta, dekan svoj fakultet.</p></div>`;
+}
+function add(html, cls) {
+  $("empty")?.remove();
+  const d = document.createElement("div"); d.className = cls; d.innerHTML = html;
+  $("log").appendChild(d); d.scrollIntoView({ block: "end", behavior: "smooth" }); return d;
+}
+function table(cols, rows) {
+  const num = rows.length ? cols.map((_, j) => rows.every(r => r[j] === null || typeof r[j] === "number")) : [];
+  return `<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${r.map((v, j) => `<td${num[j] ? ' class="num"' : ""}>${v === null ? "–" : esc(v)}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+function render(r) {
+  let h = "";
+  if (r.error && !r.sql && !r.refused) {
+    h = `<span class="status bad">Greška</span><p class="msg">${esc(r.error)}</p>` + (r.raw ? `<details><summary>Odgovor modela</summary><pre>${esc(r.raw)}</pre></details>` : "");
+    return h;
+  }
+  const fx = r.correction;
+  if (r.refused) h += `<span class="status warn">Model je odbio pitanje</span><p class="msg">${esc(r.message)}</p>`;
+  else if (r.blocked) h += `<span class="status bad">Baza je zaustavila upit</span><p class="msg">${esc(r.blocked)} <span class="d">(${esc(r.sqlstate)})</span></p>`;
+  else if (r.error) h += `<span class="status bad">Upit nije uspeo${fx ? " ni posle ispravke" : ""}</span><p class="msg">${esc(r.error)}</p>`;
+  else {
+    h += `<span class="status ok">${r.row_count} ${r.row_count === 1 ? "red" : "redova"}</span>`;
+    h += r.row_count ? table(r.columns, r.rows) : `<p class="msg">Upit je izvršen, ali nema podataka koje ovaj korisnik vidi.</p>`;
+    if (r.row_count > r.rows.length) h += `<p class="hint">Prikazano prvih ${r.rows.length}.</p>`;
+    if (r.admin_rows !== undefined)
+      h += `<div class="hidden-rows">Administrator bi istim upitom dobio ${r.admin_rows} ${r.admin_rows === 1 ? "red" : "redova"}; baza je ovom korisniku sakrila ostale.</div>`;
+  }
+  if (fx) h += `<div class="fixed">Samoispravka: prvi upit baza je odbila (${esc(fx.error)}, ${esc(fx.sqlstate)}), pa je model napisao ispravljen upit.</div>`;
+  if (r.sql) h += `<details${r.error ? " open" : ""}><summary>SQL upit koji je model napisao${fx ? " (ispravljen)" : ""}</summary><pre>${esc(r.sql)}</pre></details>`;
+  if (fx) h += `<details><summary>Prvi upit (sa greškom)</summary><pre>${esc(fx.sql)}</pre></details>`;
+  if (r.retrieved) h += `<details><summary>Dokumenti iz baze znanja (${r.retrieved.length})</summary><pre>${esc(r.retrieved.join(", "))}</pre></details>`;
+  const m = [`pristup: ${APPROACH[r.approach] || r.approach}`, `model ${(r.llm_ms / 1000).toFixed(1)} s`];
+  if (!r.self_correct) m.push("bez samoispravke");
+  if (r.db_ms !== undefined) m.push(`baza ${r.db_ms} ms`);
+  h += `<div class="meta">${m.map(esc).map(x => `<span>${x}</span>`).join("")}</div>`;
+  return h;
+}
+async function ask() {
+  const question = $("q").value.trim();
+  if (!question || st.busy) return;
+  st.busy = true; $("send").disabled = true; $("q").value = "";
+  add(`<div class="who">${esc(who())}</div>${esc(question)}`, "q");
+  const card = add(`<div class="thinking"><span class="dot"></span>Model piše SQL…</div>`, "a");
+  try {
+    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, role: st.role, user_id: st.user, approach: $("approach").value,
+                             model: $("model").value.trim(), compare_admin: $("compare").checked,
+                             self_correct: $("selfcorrect").checked }) });
+    const r = await res.json();
+    card.innerHTML = res.ok ? render(r) : `<span class="status bad">Greška</span><p class="msg">${esc(r.error)}</p>`;
+  } catch (e) {
+    card.innerHTML = `<span class="status bad">Greška</span><p class="msg">Server ne odgovara. Da li je pokrenut <code>python app/server.py</code>?</p>`;
+  }
+  card.scrollIntoView({ block: "end", behavior: "smooth" });
+  st.busy = false; $("send").disabled = false; $("q").focus();
+}
+$("form").onsubmit = e => { e.preventDefault(); ask(); };
+$("q").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); } };
+init();
+</script>
+</body>
+</html>

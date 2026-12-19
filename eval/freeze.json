@@ -1,0 +1,15 @@
+{
+ "created": "2026-11-12 11:03",
+ "fingerprint": "a5508b20589a551f",
+ "files": {
+  "approaches.py": "5393db969f250bcd98657e79323fbb4f4e53b7aa417c217e1785527017c31651",
+  "rag/roles.yaml": "1ab407fa9c7255a770d8e940bdb44aa348d2c1c7ffc9ab925e6863e621bb1b10",
+  "rag/knowledge.yaml": "f6ba83fd2ad16d04836a1fde510ff520d061467ba1322738c3e35a3bd00d64cd",
+  "rag/rag.py": "4bfbc818f0cf0de42030ce7be6b8d041e87d01c7f653a8310ff0fa1003848ee0",
+  "context/schema_bare.sql": "f64f7e57a8568d0c3df0e0a41853687703a937eda698980e5c05b85611e7f7b9",
+  "context/schema_full.sql": "b4424e282182b9f60b355889b4fffe181798613eb27e66818466209ea1fa73af",
+  "llm.py": "004262577145adea2b22d8ee420ac419d49dc58739231833ff39c7db7ccd88f3",
+  "compare.py": "2e47dcc997a31885d95e6b8d96a667d63613cebb430ffa665441ff825d3dadac",
+  "run_eval.py": "d81a44b04f933810463d464592a97ad93656a5a98fad961622831ec18bf26ebf"
+ }
+}

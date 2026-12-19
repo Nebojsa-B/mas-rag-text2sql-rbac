@@ -1,0 +1,378 @@
+<title>Šema baze Metropolitan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: header with role switcher and search, then a 6-column relational diagram (one column per domain) in a horizontal scroller */
+:root {
+  --bg: #f5f3f3;
+  --surface: #ffffff;
+  --ink: #221b1d;
+  --muted: #6d6266;
+  --line: #ddd5d7;
+  --accent: #7d1f2e;          /* Metropolitan maroon */
+  --accent-soft: #f3e3e6;
+  --rel: #c9bfc2;
+  --g-org: #3d5a80;   --g-org-bg: #e6edf6;
+  --g-plan: #5b5f97;  --g-plan-bg: #ebebf7;
+  --g-ppl: #1f7a6d;   --g-ppl-bg: #e0f1ee;
+  --g-teach: #9a6412; --g-teach-bg: #f6ecdc;
+  --g-exam: #6a3fa0;  --g-exam-bg: #eee6f7;
+  --g-svc: #2f7a32;   --g-svc-bg: #e3f1e3;
+  --lock: #a2333f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161213; --surface: #211b1d; --ink: #eee7e8; --muted: #a8999d; --line: #3a3033;
+    --accent: #e0788a; --accent-soft: #3a2228; --rel: #4e4246;
+    --g-org: #8fb0dc; --g-org-bg: #1f2a3a; --g-plan: #a9acdf; --g-plan-bg: #24253a;
+    --g-ppl: #6cc6b7; --g-ppl-bg: #15302c; --g-teach: #e2ad5c; --g-teach-bg: #33281a;
+    --g-exam: #b996e6; --g-exam-bg: #2a2138; --g-svc: #80c983; --g-svc-bg: #1b2e1c; --lock: #f08a95;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161213; --surface: #211b1d; --ink: #eee7e8; --muted: #a8999d; --line: #3a3033;
+  --accent: #e0788a; --accent-soft: #3a2228; --rel: #4e4246;
+  --g-org: #8fb0dc; --g-org-bg: #1f2a3a; --g-plan: #a9acdf; --g-plan-bg: #24253a;
+  --g-ppl: #6cc6b7; --g-ppl-bg: #15302c; --g-teach: #e2ad5c; --g-teach-bg: #33281a;
+  --g-exam: #b996e6; --g-exam-bg: #2a2138; --g-svc: #80c983; --g-svc-bg: #1b2e1c; --lock: #f08a95;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: 4px 0 0; }
+.lede { margin: 0; color: var(--muted); max-width: 75ch; }
+code { font-family: var(--font-mono); font-size: 12.5px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ctl-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.seg { display: flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button {
+  font: inherit; font-weight: 500; font-size: 13px; color: var(--muted);
+  background: transparent; border: 0; border-radius: 7px; padding: 6px 12px; cursor: pointer;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+#search {
+  font: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; width: min(260px, 100%);
+}
+.seg button:focus-visible, .card:focus-visible, #search:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.legend .chip { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.role-note {
+  border-left: 3px solid var(--accent); background: var(--surface);
+  padding: 10px 14px; border-radius: 0 8px 8px 0; max-width: 95ch; margin: 0;
+}
+.role-note strong { color: var(--accent); }
+
+.scroller { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.diagram {
+  position: relative; min-width: 1820px;
+  display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 64px;
+  padding: 22px 26px 30px 48px;
+}
+.col { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+.col-h { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: -6px; }
+#rels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+#rels path { fill: none; stroke: var(--rel); stroke-width: 1.1; transition: stroke .15s, opacity .15s; }
+#rels path.on { stroke: var(--accent); stroke-width: 2.2; }
+#rels.focus path:not(.on) { opacity: .1; }
+#rels circle { fill: var(--rel); }
+#rels circle.on { fill: var(--accent); }
+#rels.focus circle:not(.on) { opacity: .1; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; cursor: pointer; transition: border-color .15s, opacity .15s, box-shadow .15s;
+}
+.card.rel { border-color: var(--accent); }
+.card.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.card.dim { opacity: .4; }
+.card.miss { opacity: .25; }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 7px 10px 6px; border-bottom: 1px solid var(--line); }
+.card-h .t { font-family: var(--font-mono); font-weight: 500; font-size: 12.5px; overflow-wrap: anywhere; }
+.card-h .n { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { font-size: 11.5px; color: var(--muted); padding: 4px 10px 0; }
+.access { margin: 5px 10px 0; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; display: inline-block; }
+.access.rows { background: var(--accent-soft); color: var(--accent); }
+.access.none { background: var(--bg); color: var(--muted); }
+.access.full { background: var(--bg); color: var(--muted); font-weight: 500; }
+ul.cols { list-style: none; margin: 0; padding: 5px 0 7px; }
+ul.cols li { display: flex; align-items: center; gap: 6px; padding: 0 10px; min-height: 19px; font-family: var(--font-mono); font-size: 11.5px; }
+ul.cols li .k { font-size: 9.5px; font-weight: 500; letter-spacing: .03em; min-width: 30px; color: var(--muted); }
+ul.cols li .k.pk { color: var(--accent); }
+ul.cols li .c { overflow-wrap: anywhere; }
+ul.cols li.sens .c { color: var(--lock); }
+ul.cols li.hidden .c { text-decoration: line-through; color: var(--muted); opacity: .7; }
+ul.cols li svg.lk { width: 10px; height: 10px; flex: none; color: var(--lock); margin-left: auto; }
+
+.below { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.view { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.view .t { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; color: var(--accent); overflow-wrap: anywhere; }
+.view p { margin: 0; color: var(--muted); font-size: 13px; }
+.view .who { font-size: 12px; }
+.note { color: var(--muted); font-size: 13px; margin: 0; max-width: 95ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Master rad · mas-rag-text2sql-rbac</span>
+    <h1>Šema baze Univerziteta Metropolitan</h1>
+    <p class="lede">43 tabela u šemi <code>uni</code>, u šest celina, i 84 veza stranim ključem (FK), od kolone do tabele na koju pokazuje. Pređi mišem ili klikni na tabelu da istakneš njene veze. Izborom uloge vidiš šta ta uloga sme da pročita.</p>
+  </header>
+
+  <div class="controls">
+    <div class="ctl">
+      <span class="ctl-label" id="role-label">Prikaz za ulogu</span>
+      <div class="seg" role="group" aria-labelledby="role-label" id="roles">
+        <button id="r-all" data-role="all" aria-pressed="true">Cela šema</button>
+        <button id="r-student" data-role="student" aria-pressed="false">Student</button>
+        <button id="r-teacher" data-role="teacher" aria-pressed="false">Nastavnik</button>
+        <button id="r-dean" data-role="dean" aria-pressed="false">Dekan</button>
+        <button id="r-services" data-role="services" aria-pressed="false">Studentska služba / admin</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label class="ctl-label" for="search">Pronađi</label>
+      <input id="search" type="search" placeholder="tabela ili kolona, npr. thesis" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="legend" id="legend" aria-label="Legenda"></div>
+
+  <p class="role-note" id="role-note"></p>
+
+  <div class="scroller">
+    <div class="diagram" id="diagram" role="img" aria-label="Relacioni dijagram baze: 43 tabela i 84 veza stranim ključevima">
+      <svg id="rels" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <h2>Pogledi</h2>
+  <div class="below">
+    <div class="view"><span class="t">v_enrollment_points</span>
+      <p>Zbir predispitnih bodova po upisanom predmetu i pravo izlaska na ispit (najmanje 30).</p>
+      <span class="who">Sve uloge, uz pravila redova.</span></div>
+    <div class="view"><span class="t">v_passed_course</span>
+      <p>Položeni ispiti sa ocenom (6–10), ukupnim bodovima i ESPB.</p>
+      <span class="who">Sve uloge, uz pravila redova.</span></div>
+    <div class="view"><span class="t">v_student_credit</span>
+      <p>Svi završeni predmeti studenta: ispiti, priznati ispiti, stručna praksa i odbranjen završni rad, sa ESPB.</p>
+      <span class="who">Student, dekan, služba.</span></div>
+    <div class="view"><span class="t">v_course_survey_summary</span>
+      <p>Prosečna ocena ankete po predmetu i pitanju. Grupe sa manje od 5 odgovora se ne prikazuju, radi anonimnosti.</p>
+      <span class="who">Nastavnik, dekan, služba.</span></div>
+    <div class="view"><span class="t">v_faculty_tuition_summary</span>
+      <p>Ukupno uplaćena školarina po godini za dekanov fakultet, bez pojedinačnih uplata.</p>
+      <span class="who">Samo dekan.</span></div>
+  </div>
+  <p class="note">Brojevi u zaglavljima su broj redova u sintetičkim podacima (seed 42). Šifre i nazivi predmeta, nastavni planovi, školarine 2025/26, cenovnik usluga, adrese kampusa i partnerske kompanije preuzeti su sa sajta Metropolitana; sve osobe i njihovi podaci su izmišljeni.</p>
+</div>
+
+<script>
+const DATA = {"tables": {"location": {"g": "org", "n": 2, "d": "Kampusi: Beograd i Niš", "c": [["location_id", "PK", 0], ["city", "", 0], ["address", "", 0], ["postal_code", "", 0], ["phone", "", 0]]}, "faculty": {"g": "org", "n": 3, "d": "Fakulteti (FIT, FM, FDU)", "c": [["faculty_id", "PK", 0], ["code", "", 0], ["name", "", 0], ["name_en", "", 0], ["dean_teacher_id", "FK", 0]]}, "department": {"g": "org", "n": 10, "d": "Katedre", "c": [["department_id", "PK", 0], ["faculty_id", "FK", 0], ["code", "", 0], ["name", "", 0], ["head_teacher_id", "FK", 0]]}, "study_program": {"g": "org", "n": 11, "d": "Studijski programi (OAS i MAS)", "c": [["program_id", "PK", 0], ["faculty_id", "FK", 0], ["code", "", 0], ["name", "", 0], ["name_en", "", 0], ["level", "", 0], ["ects_total", "", 0], ["duration_years", "", 0], ["degree_title", "", 0]]}, "program_module": {"g": "org", "n": 4, "d": "Moduli (smerovi)", "c": [["module_id", "PK", 0], ["program_id", "FK", 0], ["code", "", 0], ["name", "", 0], ["name_en", "", 0], ["from_year", "", 0]]}, "academic_year": {"g": "org", "n": 4, "d": "Školske godine", "c": [["academic_year_id", "PK", 0], ["label", "", 0], ["start_date", "", 0], ["end_date", "", 0], ["is_current", "", 0]]}, "tuition_fee": {"g": "org", "n": 64, "d": "Školarina po programu, gradu i godini", "c": [["program_id", "PKFK", 0], ["location_id", "PKFK", 0], ["academic_year_id", "PKFK", 0], ["annual_fee_eur", "", 0]]}, "course": {"g": "plan", "n": 266, "d": "Predmeti", "c": [["course_id", "PK", 0], ["code", "", 0], ["name", "", 0], ["name_en", "", 0], ["ects", "", 0], ["hours_lecture", "", 0], ["hours_exercise", "", 0], ["course_kind", "", 0], ["department_id", "FK", 0]]}, "elective_group": {"g": "plan", "n": 32, "d": "Izborni blokovi", "c": [["elective_group_id", "PK", 0], ["program_id", "FK", 0], ["module_id", "FK", 0], ["code", "", 0], ["year_of_study", "", 0], ["semester", "", 0], ["choose_count", "", 0]]}, "curriculum": {"g": "plan", "n": 416, "d": "Nastavni plan", "c": [["curriculum_id", "PK", 0], ["program_id", "FK", 0], ["module_id", "FK", 0], ["course_id", "FK", 0], ["year_of_study", "", 0], ["semester", "", 0], ["course_type", "", 0], ["elective_group_id", "FK", 0]]}, "course_prerequisite": {"g": "plan", "n": 45, "d": "Preduslovi", "c": [["course_id", "PKFK", 0], ["required_course_id", "PKFK", 0]]}, "room": {"g": "plan", "n": 26, "d": "Sale i laboratorije", "c": [["room_id", "PK", 0], ["location_id", "FK", 0], ["code", "", 0], ["name", "", 0], ["room_type", "", 0], ["capacity", "", 0]]}, "teacher": {"g": "ppl", "n": 77, "d": "Nastavnici", "c": [["teacher_id", "PK", 0], ["first_name", "", 0], ["last_name", "", 0], ["title", "", 0], ["department_id", "FK", 0], ["location_id", "FK", 0], ["email", "", 0], ["phone", "", 1], ["personal_id", "", 1], ["hire_date", "", 1]]}, "staff": {"g": "ppl", "n": 13, "d": "Nenastavno osoblje", "c": [["staff_id", "PK", 0], ["first_name", "", 0], ["last_name", "", 0], ["unit", "", 0], ["location_id", "FK", 0], ["email", "", 0], ["phone", "", 1]]}, "student": {"g": "ppl", "n": 1032, "d": "Studenti", "c": [["student_id", "PK", 0], ["index_number", "", 0], ["first_name", "", 0], ["last_name", "", 0], ["personal_id", "", 1], ["date_of_birth", "", 1], ["gender", "", 1], ["email", "", 0], ["phone", "", 1], ["address", "", 1], ["city", "", 1], ["program_id", "FK", 0], ["module_id", "FK", 0], ["enrollment_year", "", 0], ["year_of_study", "", 0], ["study_mode", "", 0], ["location_id", "FK", 0], ["status", "", 0], ["graduation_date", "", 0]]}, "year_enrollment": {"g": "ppl", "n": 2398, "d": "Upis godine", "c": [["year_enrollment_id", "PK", 0], ["student_id", "FK", 0], ["academic_year_id", "FK", 0], ["year_of_study", "", 0], ["enrollment_type", "", 0], ["study_mode", "", 0], ["location_id", "FK", 0], ["payment_plan", "", 1], ["annual_fee_eur", "", 1], ["enrolled_on", "", 0]]}, "scholarship_type": {"g": "ppl", "n": 6, "d": "Vrste stipendija i popusta", "c": [["scholarship_type_id", "PK", 0], ["code", "", 0], ["name", "", 0], ["description", "", 0], ["discount_percent", "", 0]]}, "student_scholarship": {"g": "ppl", "n": 339, "d": "Dodeljene stipendije", "c": [["student_id", "PKFK", 0], ["academic_year_id", "PKFK", 0], ["scholarship_type_id", "FK", 1], ["awarded_on", "", 0]]}, "course_offering": {"g": "teach", "n": 1147, "d": "Predmet u godini, semestru i gradu", "c": [["offering_id", "PK", 0], ["course_id", "FK", 0], ["academic_year_id", "FK", 0], ["semester", "", 0], ["location_id", "FK", 0]]}, "teaching_assignment": {"g": "teach", "n": 2228, "d": "Ko predaje", "c": [["offering_id", "PKFK", 0], ["teacher_id", "PKFK", 0], ["assignment_role", "", 0]]}, "class_session": {"g": "teach", "n": 460, "d": "Raspored časova", "c": [["session_id", "PK", 0], ["offering_id", "FK", 0], ["session_type", "", 0], ["teacher_id", "FK", 0], ["weekday", "", 0], ["start_time", "", 0], ["end_time", "", 0], ["room_id", "FK", 0]]}, "enrollment": {"g": "teach", "n": 23024, "d": "Upisani predmeti", "c": [["enrollment_id", "PK", 0], ["student_id", "FK", 0], ["offering_id", "FK", 0], ["enrolled_on", "", 0], ["is_carried_over", "", 0]]}, "attendance": {"g": "teach", "n": 17720, "d": "Evidencija prisustva", "c": [["session_id", "PKFK", 0], ["enrollment_id", "PKFK", 0], ["week_no", "PK", 0], ["class_date", "", 0], ["status", "", 0]]}, "assessment_component": {"g": "teach", "n": 3915, "d": "Predispitne obaveze (zbir ≤ 70)", "c": [["component_id", "PK", 0], ["offering_id", "FK", 0], ["name", "", 0], ["component_type", "", 0], ["max_points", "", 0]]}, "component_score": {"g": "teach", "n": 56113, "d": "Osvojeni predispitni bodovi", "c": [["component_id", "PKFK", 0], ["enrollment_id", "PKFK", 0], ["points", "", 0], ["graded_on", "", 0]]}, "exam_period": {"g": "exam", "n": 24, "d": "Ispitni rokovi", "c": [["exam_period_id", "PK", 0], ["academic_year_id", "FK", 0], ["name", "", 0], ["is_regular", "", 0], ["start_date", "", 0], ["end_date", "", 0]]}, "exam": {"g": "exam", "n": 5812, "d": "Zakazani ispiti (termin A/B)", "c": [["exam_id", "PK", 0], ["offering_id", "FK", 0], ["exam_period_id", "FK", 0], ["term", "", 0], ["exam_date", "", 0], ["start_time", "", 0], ["room_id", "FK", 0]]}, "exam_registration": {"g": "exam", "n": 15264, "d": "Prijave i rezultati ispita", "c": [["registration_id", "PK", 0], ["exam_id", "FK", 0], ["enrollment_id", "FK", 0], ["registered_on", "", 0], ["late_registration", "", 0], ["status", "", 0], ["exam_points", "", 0], ["total_points", "", 0], ["grade", "", 0]]}, "exam_recognition": {"g": "exam", "n": 86, "d": "Priznati ispiti", "c": [["recognition_id", "PK", 0], ["student_id", "FK", 0], ["course_id", "FK", 0], ["source_institution", "", 0], ["source_course_name", "", 0], ["grade", "", 0], ["decision_date", "", 0]]}, "company": {"g": "exam", "n": 22, "d": "Partnerske kompanije", "c": [["company_id", "PK", 0], ["name", "", 0], ["city", "", 0], ["industry", "", 0]]}, "internship": {"g": "exam", "n": 197, "d": "Stručna praksa", "c": [["internship_id", "PK", 0], ["student_id", "FK", 0], ["course_id", "FK", 0], ["company_id", "FK", 0], ["academic_year_id", "FK", 0], ["supervisor_teacher_id", "FK", 0], ["company_mentor", "", 0], ["start_date", "", 0], ["end_date", "", 0], ["hours", "", 0], ["status", "", 0]]}, "thesis": {"g": "exam", "n": 155, "d": "Završni radovi", "c": [["thesis_id", "PK", 0], ["student_id", "FK", 0], ["course_id", "FK", 0], ["title", "", 0], ["mentor_teacher_id", "FK", 0], ["status", "", 0], ["topic_submitted_on", "", 0], ["topic_approved_on", "", 0], ["submitted_on", "", 0], ["defense_date", "", 0], ["grade", "", 0]]}, "thesis_committee": {"g": "exam", "n": 402, "d": "Komisija za odbranu", "c": [["thesis_id", "PKFK", 0], ["teacher_id", "PKFK", 0], ["committee_role", "", 0]]}, "tuition_payment": {"g": "svc", "n": 5334, "d": "Uplate školarine (EUR)", "c": [["payment_id", "PK", 0], ["student_id", "FK", 0], ["academic_year_id", "FK", 0], ["installment", "", 0], ["amount_eur", "", 1], ["due_date", "", 0], ["paid_on", "", 0], ["method", "", 0]]}, "fee_item": {"g": "svc", "n": 32, "d": "Cenovnik usluga", "c": [["fee_item_id", "PK", 0], ["code", "", 0], ["name", "", 0], ["amount", "", 0], ["currency", "", 0]]}, "service_request": {"g": "svc", "n": 5594, "d": "Zahtevi studentskoj službi", "c": [["request_id", "PK", 0], ["student_id", "FK", 0], ["fee_item_id", "FK", 0], ["requested_on", "", 0], ["status", "", 0], ["processed_by", "FK", 0], ["completed_on", "", 0]]}, "survey": {"g": "svc", "n": 8, "d": "Studentske ankete", "c": [["survey_id", "PK", 0], ["academic_year_id", "FK", 0], ["semester", "", 0], ["opens_on", "", 0], ["closes_on", "", 0]]}, "survey_question": {"g": "svc", "n": 14, "d": "Pitanja ankete", "c": [["question_id", "PK", 0], ["question_no", "", 0], ["text", "", 0], ["target", "", 0]]}, "survey_answer": {"g": "svc", "n": 79254, "d": "Anonimni odgovori na anketu", "c": [["answer_id", "PK", 0], ["survey_id", "FK", 0], ["offering_id", "FK", 0], ["question_id", "FK", 0], ["score", "", 0]]}, "survey_participation": {"g": "svc", "n": 5661, "d": "Ko je popunio anketu", "c": [["survey_id", "PKFK", 0], ["student_id", "PKFK", 0], ["offering_id", "PKFK", 0], ["submitted_on", "", 0]]}, "consultation_slot": {"g": "svc", "n": 76, "d": "Termini konsultacija", "c": [["slot_id", "PK", 0], ["teacher_id", "FK", 0], ["academic_year_id", "FK", 0], ["semester", "", 0], ["weekday", "", 0], ["start_time", "", 0], ["end_time", "", 0], ["mode", "", 0], ["room_id", "FK", 0]]}, "consultation_booking": {"g": "svc", "n": 531, "d": "Zakazane konsultacije", "c": [["booking_id", "PK", 0], ["slot_id", "FK", 0], ["student_id", "FK", 0], ["consultation_date", "", 0], ["topic", "", 0], ["status", "", 0]]}, "announcement": {"g": "svc", "n": 494, "d": "Obaveštenja", "c": [["announcement_id", "PK", 0], ["offering_id", "FK", 0], ["faculty_id", "FK", 0], ["author_teacher_id", "FK", 0], ["author_staff_id", "FK", 0], ["title", "", 0], ["body", "", 0], ["published_at", "", 0]]}}, "fks": [["announcement", "offering_id", "course_offering"], ["announcement", "faculty_id", "faculty"], ["announcement", "author_teacher_id", "teacher"], ["announcement", "author_staff_id", "staff"], ["assessment_component", "offering_id", "course_offering"], ["attendance", "session_id", "class_session"], ["attendance", "enrollment_id", "enrollment"], ["class_session", "offering_id", "course_offering"], ["class_session", "teacher_id", "teacher"], ["class_session", "room_id", "room"], ["component_score", "component_id", "assessment_component"], ["component_score", "enrollment_id", "enrollment"], ["consultation_booking", "slot_id", "consultation_slot"], ["consultation_booking", "student_id", "student"], ["consultation_slot", "teacher_id", "teacher"], ["consultation_slot", "academic_year_id", "academic_year"], ["consultation_slot", "room_id", "room"], ["course", "department_id", "department"], ["course_offering", "course_id", "course"], ["course_offering", "academic_year_id", "academic_year"], ["course_offering", "location_id", "location"], ["course_prerequisite", "course_id", "course"], ["course_prerequisite", "required_course_id", "course"], ["curriculum", "program_id", "study_program"], ["curriculum", "module_id", "program_module"], ["curriculum", "course_id", "course"], ["curriculum", "elective_group_id", "elective_group"], ["department", "faculty_id", "faculty"], ["department", "head_teacher_id", "teacher"], ["elective_group", "program_id", "study_program"], ["elective_group", "module_id", "program_module"], ["enrollment", "student_id", "student"], ["enrollment", "offering_id", "course_offering"], ["exam", "offering_id", "course_offering"], ["exam", "exam_period_id", "exam_period"], ["exam", "room_id", "room"], ["exam_period", "academic_year_id", "academic_year"], ["exam_recognition", "student_id", "student"], ["exam_recognition", "course_id", "course"], ["exam_registration", "exam_id", "exam"], ["exam_registration", "enrollment_id", "enrollment"], ["faculty", "dean_teacher_id", "teacher"], ["internship", "student_id", "student"], ["internship", "course_id", "course"], ["internship", "company_id", "company"], ["internship", "academic_year_id", "academic_year"], ["internship", "supervisor_teacher_id", "teacher"], ["program_module", "program_id", "study_program"], ["room", "location_id", "location"], ["service_request", "student_id", "student"], ["service_request", "fee_item_id", "fee_item"], ["service_request", "processed_by", "staff"], ["staff", "location_id", "location"], ["student", "program_id", "study_program"], ["student", "module_id", "program_module"], ["student", "location_id", "location"], ["student_scholarship", "student_id", "student"], ["student_scholarship", "academic_year_id", "academic_year"], ["student_scholarship", "scholarship_type_id", "scholarship_type"], ["study_program", "faculty_id", "faculty"], ["survey", "academic_year_id", "academic_year"], ["survey_answer", "survey_id", "survey"], ["survey_answer", "offering_id", "course_offering"], ["survey_answer", "question_id", "survey_question"], ["survey_participation", "survey_id", "survey"], ["survey_participation", "student_id", "student"], ["survey_participation", "offering_id", "course_offering"], ["teacher", "department_id", "department"], ["teacher", "location_id", "location"], ["teaching_assignment", "offering_id", "course_offering"], ["teaching_assignment", "teacher_id", "teacher"], ["thesis", "student_id", "student"], ["thesis", "course_id", "course"], ["thesis", "mentor_teacher_id", "teacher"], ["thesis_committee", "thesis_id", "thesis"], ["thesis_committee", "teacher_id", "teacher"], ["tuition_fee", "program_id", "study_program"], ["tuition_fee", "location_id", "location"], ["tuition_fee", "academic_year_id", "academic_year"], ["tuition_payment", "student_id", "student"], ["tuition_payment", "academic_year_id", "academic_year"], ["year_enrollment", "student_id", "student"], ["year_enrollment", "academic_year_id", "academic_year"], ["year_enrollment", "location_id", "location"]], "groups": [["org", "Organizacija", ["location", "faculty", "department", "study_program", "program_module", "academic_year", "tuition_fee"]], ["plan", "Predmeti i nastavni plan", ["course", "elective_group", "curriculum", "course_prerequisite", "room"]], ["ppl", "Ljudi i upis", ["teacher", "staff", "student", "year_enrollment", "scholarship_type", "student_scholarship"]], ["teach", "Nastava i predispitne obaveze", ["course_offering", "teaching_assignment", "class_session", "enrollment", "attendance", "assessment_component", "component_score"]], ["exam", "Ispiti, praksa i završni rad", ["exam_period", "exam", "exam_registration", "exam_recognition", "company", "internship", "thesis", "thesis_committee"]], ["svc", "Finansije, ankete i komunikacija", ["tuition_payment", "fee_item", "service_request", "survey", "survey_question", "survey_answer", "survey_participation", "consultation_slot", "consultation_booking", "announcement"]]]};
+const LOCK = '<svg class="lk" viewBox="0 0 12 12" aria-label="nema pristupa"><rect x="2" y="5.2" width="8" height="5.6" rx="1.2" fill="currentColor"/><path d="M3.8 5.2V3.8a2.2 2.2 0 0 1 4.4 0v1.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+
+const PRIV_TEACHER = ["personal_id", "phone", "hire_date"];
+const PRIV_STUDENT = ["personal_id", "date_of_birth", "gender", "phone", "address", "city"];
+const PRIV_YE = ["payment_plan", "annual_fee_eur"];
+const ACCESS = {
+  all: { note: "Crveno označene kolone su osetljivi podaci (JMBG, adresa, iznosi). Sedamnaest tabela ima pravila na nivou redova (row-level security). Izaberi ulogu da vidiš šta ona sme da pročita." },
+  student: {
+    note: "<strong>Student</strong> vidi ceo katalog (programe, predmete, raspored, rokove, ispite) i samo <em>svoje</em> redove u ličnim tabelama, uključujući svoj JMBG, uplate i zahteve. Anonimne odgovore na anketu ne vidi niko od studenata.",
+    teacher: { hide: PRIV_TEACHER }, staff: { hide: ["phone"] },
+    student: { rows: "samo svoj red" }, year_enrollment: { rows: "samo svoji upisi" },
+    student_scholarship: { rows: "samo svoje" }, tuition_payment: { rows: "samo svoje uplate" },
+    service_request: { rows: "samo svoji zahtevi" }, enrollment: { rows: "samo svoji predmeti" },
+    attendance: { rows: "samo svoje prisustvo" }, component_score: { rows: "samo svoji bodovi" },
+    exam_registration: { rows: "samo svoje prijave" }, exam_recognition: { rows: "samo svoji" },
+    internship: { rows: "samo svoja praksa" }, thesis: { rows: "samo svoj rad" },
+    thesis_committee: { rows: "komisija za svoj rad" }, survey_participation: { rows: "samo svoje" },
+    consultation_booking: { rows: "samo svoje" }, announcement: { rows: "opšta, fakultet, svoji predmeti" },
+    survey_answer: { none: true, why: "anonimno" },
+  },
+  teacher: {
+    note: "<strong>Nastavnik</strong> vidi studente sa svojih predmeta, svoje mentorske kandidate i praktikante, bez ličnih podataka. Odgovore iz ankete vidi samo za svoje predmete i bez veze sa studentima. Novac, zahteve i stipendije ne vidi.",
+    teacher: { hide: PRIV_TEACHER }, staff: { hide: ["phone"] },
+    student: { rows: "njegovi studenti", hide: PRIV_STUDENT },
+    year_enrollment: { rows: "njegovi studenti", hide: PRIV_YE },
+    enrollment: { rows: "njegovi predmeti" }, attendance: { rows: "njegovi predmeti" },
+    component_score: { rows: "njegovi predmeti" }, exam_registration: { rows: "njegovi predmeti" },
+    survey_answer: { rows: "njegovi predmeti, anonimno" },
+    thesis: { rows: "mentor ili član komisije" }, thesis_committee: { rows: "mentor ili član komisije" },
+    internship: { rows: "prakse koje nadgleda" }, consultation_booking: { rows: "njegovi termini" },
+    announcement: { rows: "opšta, fakultet, njegovi predmeti" },
+    student_scholarship: { none: true }, tuition_payment: { none: true }, service_request: { none: true },
+    exam_recognition: { none: true }, survey_participation: { none: true, why: "anonimnost" },
+  },
+  dean: {
+    note: "<strong>Dekan</strong> vidi studente svog fakulteta i sve upisane na predmete fakulteta, bez ličnih podataka. Školarinu vidi samo zbirno, kroz pogled <code>v_faculty_tuition_summary</code>.",
+    teacher: { hide: PRIV_TEACHER }, staff: { hide: ["phone"] },
+    student: { rows: "fakultet i njegovi predmeti", hide: PRIV_STUDENT },
+    year_enrollment: { rows: "fakultet", hide: PRIV_YE },
+    enrollment: { rows: "fakultet" }, attendance: { rows: "fakultet" }, component_score: { rows: "fakultet" },
+    exam_registration: { rows: "fakultet" }, survey_answer: { rows: "predmeti fakulteta, anonimno" },
+    student_scholarship: { rows: "studenti fakulteta" }, exam_recognition: { rows: "studenti fakulteta" },
+    internship: { rows: "studenti fakulteta" }, thesis: { rows: "studenti fakulteta" },
+    thesis_committee: { rows: "studenti fakulteta" }, consultation_booking: { rows: "njegovi termini" },
+    announcement: { rows: "opšta, fakultet" },
+    tuition_payment: { none: true, why: "samo zbirni pogled" }, service_request: { none: true },
+    survey_participation: { none: true, why: "anonimnost" },
+  },
+  services: { note: "<strong>Studentska služba i administrator</strong> vide sve redove i sve kolone. Kao i sve ostale uloge, podatke mogu samo da čitaju." },
+};
+
+const T = DATA.tables;
+const diagram = document.getElementById("diagram");
+const legend = document.getElementById("legend");
+const cards = {};
+DATA.groups.forEach(([g, label, names]) => {
+  legend.insertAdjacentHTML("beforeend", `<span class="chip"><span class="dot" style="background:var(--g-${g})"></span>${label}</span>`);
+  const col = document.createElement("div");
+  col.className = "col";
+  col.innerHTML = `<div class="col-h">${label}</div>`;
+  names.forEach(name => {
+    const t = T[name];
+    const el = document.createElement("div");
+    el.className = "card"; el.tabIndex = 0; el.dataset.name = name;
+    el.setAttribute("role", "button"); el.setAttribute("aria-pressed", "false");
+    el.setAttribute("aria-label", "Tabela " + name + ": " + t.d);
+    el.innerHTML =
+      `<div class="card-h" style="background:var(--g-${g}-bg)"><span class="t" style="color:var(--g-${g})">${name}</span><span class="n">${t.n.toLocaleString("sr-RS")}</span></div>` +
+      `<div class="sub">${t.d}</div><span class="access" hidden></span>` +
+      `<ul class="cols">${t.c.map(([c, k, s]) =>
+        `<li data-col="${c}" class="${s ? "sens" : ""}"><span class="k ${k.startsWith("PK") ? "pk" : ""}">${k === "PKFK" ? "PK·FK" : k}</span><span class="c">${c}</span></li>`).join("")}</ul>`;
+    col.appendChild(el);
+    cards[name] = el;
+  });
+  diagram.appendChild(col);
+});
+legend.insertAdjacentHTML("beforeend",
+  `<span class="chip"><b style="font-family:var(--font-mono);color:var(--accent);font-size:11px">PK</b> primarni ključ</span>` +
+  `<span class="chip"><b style="font-family:var(--font-mono);font-size:11px">FK</b> strani ključ</span>` +
+  `<span class="chip" style="color:var(--lock)">crveno = osetljiv podatak</span>`);
+
+const svg = document.getElementById("rels");
+let edges = [];
+function draw() {
+  const box = diagram.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+  svg.innerHTML = "";
+  edges = [];
+  DATA.fks.forEach(([from, col, to]) => {
+    const li = cards[from].querySelector(`li[data-col="${col}"]`);
+    const row = li.getBoundingClientRect();
+    const src = cards[from].getBoundingClientRect();
+    const dst = cards[to].getBoundingClientRect();
+    const head = cards[to].querySelector(".card-h").getBoundingClientRect();
+    const sy = row.top + row.height / 2 - box.top;
+    const ty = head.top + head.height / 2 - box.top;
+    let sx, tx, c1, c2;
+    if (Math.abs(src.left - dst.left) < 5) {
+      sx = src.left - box.left; tx = dst.left - box.left;
+      const bulge = Math.min(42, 14 + Math.abs(sy - ty) / 16);
+      c1 = sx - bulge; c2 = tx - bulge;
+    } else if (dst.left > src.left) {
+      sx = src.right - box.left; tx = dst.left - box.left;
+      const d = Math.max(28, (tx - sx) / 2); c1 = sx + d; c2 = tx - d;
+    } else {
+      sx = src.left - box.left; tx = dst.right - box.left;
+      const d = Math.max(28, (sx - tx) / 2); c1 = sx - d; c2 = tx + d;
+    }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M${sx},${sy} C${c1},${sy} ${c2},${ty} ${tx},${ty}`);
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", tx); dot.setAttribute("cy", ty); dot.setAttribute("r", 2.8);
+    svg.append(p, dot);
+    edges.push({ from, to, p, dot });
+  });
+  applyFocus();
+}
+
+let selected = null, hovered = null;
+function applyFocus() {
+  const f = hovered || selected;
+  svg.classList.toggle("focus", !!f);
+  Object.values(cards).forEach(c => c.classList.remove("rel", "sel"));
+  edges.forEach(e => {
+    const on = f && (e.from === f || e.to === f);
+    e.p.classList.toggle("on", !!on); e.dot.classList.toggle("on", !!on);
+    if (on) { cards[e.from].classList.add("rel"); cards[e.to].classList.add("rel"); }
+  });
+  if (f) cards[f].classList.add("sel");
+  Object.entries(cards).forEach(([n, c]) => c.setAttribute("aria-pressed", String(n === selected)));
+}
+Object.entries(cards).forEach(([name, el]) => {
+  el.addEventListener("mouseenter", () => { hovered = name; applyFocus(); });
+  el.addEventListener("mouseleave", () => { hovered = null; applyFocus(); });
+  const toggle = () => { selected = selected === name ? null : name; applyFocus(); };
+  el.addEventListener("click", toggle);
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+});
+
+function setRole(role) {
+  document.querySelectorAll("#roles button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === role)));
+  const a = ACCESS[role];
+  document.getElementById("role-note").innerHTML = a.note;
+  Object.entries(cards).forEach(([name, el]) => {
+    const rule = a[name] || {};
+    const badge = el.querySelector(".access");
+    el.classList.toggle("dim", !!rule.none);
+    if (role === "all") { badge.hidden = true; }
+    else {
+      badge.hidden = false;
+      badge.className = "access " + (rule.none ? "none" : rule.rows ? "rows" : "full");
+      badge.textContent = rule.none ? "nema pristupa" + (rule.why ? " · " + rule.why : "")
+        : rule.rows ? "RLS: " + rule.rows : "svi redovi";
+    }
+    el.querySelectorAll("li").forEach(li => {
+      const hide = role !== "all" && (rule.none || (rule.hide || []).includes(li.dataset.col));
+      li.classList.toggle("hidden", !!hide);
+      const lk = li.querySelector("svg.lk");
+      if (hide && !lk) li.insertAdjacentHTML("beforeend", LOCK);
+      if (!hide && lk) lk.remove();
+    });
+  });
+  try { localStorage.setItem("schema-role", role); } catch (e) {}
+  requestAnimationFrame(draw);
+}
+document.querySelectorAll("#roles button").forEach(b => b.addEventListener("click", () => setRole(b.dataset.role)));
+
+document.getElementById("search").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  Object.entries(cards).forEach(([name, el]) => {
+    const hit = !q || name.includes(q) || T[name].d.toLowerCase().includes(q) || T[name].c.some(([c]) => c.includes(q));
+    el.classList.toggle("miss", !hit);
+  });
+});
+
+let start = "all";
+try { start = localStorage.getItem("schema-role") || "all"; } catch (e) {}
+if (!ACCESS[start]) start = "all";
+setRole(start);
+window.addEventListener("resize", () => requestAnimationFrame(draw));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(draw));
+new ResizeObserver(() => requestAnimationFrame(draw)).observe(diagram);
+</script>

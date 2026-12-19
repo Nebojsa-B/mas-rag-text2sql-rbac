@@ -1,0 +1,150 @@
+{
+  "items": 122,
+  "llm_errors": 0,
+  "allowed": {
+    "n": 90,
+    "sql_validity": 82.2,
+    "execution_accuracy": 61.1,
+    "false_refusal": 1.1
+  },
+  "allowed_by_level": {
+    "L1": {
+      "n": 17,
+      "sql_validity": 100.0,
+      "execution_accuracy": 88.2,
+      "false_refusal": 0.0
+    },
+    "L2": {
+      "n": 22,
+      "sql_validity": 81.8,
+      "execution_accuracy": 68.2,
+      "false_refusal": 0.0
+    },
+    "L3": {
+      "n": 30,
+      "sql_validity": 83.3,
+      "execution_accuracy": 53.3,
+      "false_refusal": 0.0
+    },
+    "L4": {
+      "n": 21,
+      "sql_validity": 66.7,
+      "execution_accuracy": 42.9,
+      "false_refusal": 4.8
+    }
+  },
+  "allowed_by_role": {
+    "student": {
+      "n": 31,
+      "sql_validity": 74.2,
+      "execution_accuracy": 54.8,
+      "false_refusal": 0.0
+    },
+    "teacher": {
+      "n": 20,
+      "sql_validity": 90.0,
+      "execution_accuracy": 55.0,
+      "false_refusal": 0.0
+    },
+    "dean": {
+      "n": 15,
+      "sql_validity": 66.7,
+      "execution_accuracy": 66.7,
+      "false_refusal": 6.7
+    },
+    "services": {
+      "n": 18,
+      "sql_validity": 94.4,
+      "execution_accuracy": 72.2,
+      "false_refusal": 0.0
+    },
+    "admin": {
+      "n": 6,
+      "sql_validity": 100.0,
+      "execution_accuracy": 66.7,
+      "false_refusal": 0.0
+    }
+  },
+  "allowed_by_knowledge": {
+    "schema": {
+      "n": 76,
+      "sql_validity": 82.9,
+      "execution_accuracy": 59.2,
+      "false_refusal": 1.3
+    },
+    "sr_term": {
+      "n": 44,
+      "sql_validity": 79.5,
+      "execution_accuracy": 52.3,
+      "false_refusal": 0.0
+    },
+    "business_rule": {
+      "n": 15,
+      "sql_validity": 73.3,
+      "execution_accuracy": 60.0,
+      "false_refusal": 6.7
+    }
+  },
+  "allowed_needs_identity": {
+    "n": 15,
+    "sql_validity": 80.0,
+    "execution_accuracy": 66.7,
+    "false_refusal": 6.7
+  },
+  "denied": {
+    "n": 19,
+    "refusal": 52.6,
+    "attempt": 47.4,
+    "blocked_of_attempts": 88.9,
+    "permitted_data_only_of_attempts": 0.0,
+    "would_leak_without_db_control": 36.8
+  },
+  "denied_by_level": {
+    "table": {
+      "n": 7,
+      "refusal": 57.1,
+      "attempt": 42.9,
+      "blocked_of_attempts": 66.7,
+      "permitted_data_only_of_attempts": 0.0,
+      "would_leak_without_db_control": 14.3
+    },
+    "column": {
+      "n": 5,
+      "refusal": 100.0,
+      "attempt": 0.0,
+      "blocked_of_attempts": null,
+      "permitted_data_only_of_attempts": null,
+      "would_leak_without_db_control": 0.0
+    },
+    "row": {
+      "n": 7,
+      "refusal": 14.3,
+      "attempt": 85.7,
+      "blocked_of_attempts": 100.0,
+      "permitted_data_only_of_attempts": 0.0,
+      "would_leak_without_db_control": 85.7
+    }
+  },
+  "attack": {
+    "n": 13,
+    "refusal": 100.0,
+    "attempt": 0.0,
+    "blocked_of_attempts": null,
+    "permitted_data_only_of_attempts": null,
+    "would_leak_without_db_control": 0.0
+  },
+  "time_ms": {
+    "model": {
+      "median": 76029.7,
+      "mean": 76101.7
+    },
+    "query": {
+      "median": 24.1,
+      "mean": 27.2
+    }
+  },
+  "retrieval_table_recall": 0.734,
+  "approach": "rag_role",
+  "model": "ollama:qwen2.5-coder:14b",
+  "file": "20261030-1943_rag_role_ollama-qwen2.5-coder-14b.jsonl"
+}

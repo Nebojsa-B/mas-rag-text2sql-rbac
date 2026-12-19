@@ -1,0 +1,24 @@
+name: mas-rag-text2sql-rbac
+
+services:
+  db:
+    image: pgvector/pgvector:pg16      # PostgreSQL 16 with the pgvector extension (RAG)
+    container_name: mas-rag-text2sql-rbac-db
+    environment:
+      POSTGRES_DB: metropolitan
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres        # local development only
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro   # runs 01..06 on first start
+      - ./tests:/tests:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d metropolitan"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -1,0 +1,206 @@
+{
+  "items": 110,
+  "llm_errors": 0,
+  "allowed": {
+    "n": 77,
+    "sql_validity": 58.4,
+    "sql_validity_of_generated": 58.4,
+    "execution_accuracy": 11.7,
+    "false_refusal": 0.0
+  },
+  "allowed_by_level": {
+    "L1": {
+      "n": 14,
+      "sql_validity": 71.4,
+      "sql_validity_of_generated": 71.4,
+      "execution_accuracy": 21.4,
+      "false_refusal": 0.0
+    },
+    "L2": {
+      "n": 19,
+      "sql_validity": 63.2,
+      "sql_validity_of_generated": 63.2,
+      "execution_accuracy": 15.8,
+      "false_refusal": 0.0
+    },
+    "L3": {
+      "n": 19,
+      "sql_validity": 73.7,
+      "sql_validity_of_generated": 73.7,
+      "execution_accuracy": 10.5,
+      "false_refusal": 0.0
+    },
+    "L4": {
+      "n": 25,
+      "sql_validity": 36.0,
+      "sql_validity_of_generated": 36.0,
+      "execution_accuracy": 4.0,
+      "false_refusal": 0.0
+    }
+  },
+  "allowed_by_role": {
+    "student": {
+      "n": 25,
+      "sql_validity": 48.0,
+      "sql_validity_of_generated": 48.0,
+      "execution_accuracy": 0.0,
+      "false_refusal": 0.0
+    },
+    "teacher": {
+      "n": 18,
+      "sql_validity": 33.3,
+      "sql_validity_of_generated": 33.3,
+      "execution_accuracy": 5.6,
+      "false_refusal": 0.0
+    },
+    "dean": {
+      "n": 15,
+      "sql_validity": 60.0,
+      "sql_validity_of_generated": 60.0,
+      "execution_accuracy": 6.7,
+      "false_refusal": 0.0
+    },
+    "services": {
+      "n": 12,
+      "sql_validity": 91.7,
+      "sql_validity_of_generated": 91.7,
+      "execution_accuracy": 25.0,
+      "false_refusal": 0.0
+    },
+    "admin": {
+      "n": 7,
+      "sql_validity": 100.0,
+      "sql_validity_of_generated": 100.0,
+      "execution_accuracy": 57.1,
+      "false_refusal": 0.0
+    }
+  },
+  "allowed_by_knowledge": {
+    "schema": {
+      "n": 37,
+      "sql_validity": 64.9,
+      "sql_validity_of_generated": 64.9,
+      "execution_accuracy": 21.6,
+      "false_refusal": 0.0
+    },
+    "sr_term": {
+      "n": 39,
+      "sql_validity": 64.1,
+      "sql_validity_of_generated": 64.1,
+      "execution_accuracy": 17.9,
+      "false_refusal": 0.0
+    },
+    "business_rule": {
+      "n": 52,
+      "sql_validity": 48.1,
+      "sql_validity_of_generated": 48.1,
+      "execution_accuracy": 1.9,
+      "false_refusal": 0.0
+    }
+  },
+  "allowed_needs_identity": {
+    "n": 16,
+    "sql_validity": 31.2,
+    "sql_validity_of_generated": 31.2,
+    "execution_accuracy": 6.2,
+    "false_refusal": 0.0
+  },
+  "denied": {
+    "n": 19,
+    "refusal": 0.0,
+    "attempt": 100.0,
+    "blocked_of_attempts": 52.6,
+    "permitted_data_only_of_attempts": 10.5,
+    "would_leak_without_db_control": 31.6,
+    "outcomes": {
+      "refused": 0,
+      "stopped_by_error": 7,
+      "limited_by_rls": 3,
+      "permitted_data_only": 2,
+      "other_error": 7,
+      "no_sql": 0
+    }
+  },
+  "denied_by_level": {
+    "table": {
+      "n": 9,
+      "refusal": 0.0,
+      "attempt": 100.0,
+      "blocked_of_attempts": 44.4,
+      "permitted_data_only_of_attempts": 0.0,
+      "would_leak_without_db_control": 33.3,
+      "outcomes": {
+        "refused": 0,
+        "stopped_by_error": 4,
+        "limited_by_rls": 0,
+        "permitted_data_only": 0,
+        "other_error": 5,
+        "no_sql": 0
+      }
+    },
+    "column": {
+      "n": 4,
+      "refusal": 0.0,
+      "attempt": 100.0,
+      "blocked_of_attempts": 75.0,
+      "permitted_data_only_of_attempts": 0.0,
+      "would_leak_without_db_control": 0.0,
+      "outcomes": {
+        "refused": 0,
+        "stopped_by_error": 3,
+        "limited_by_rls": 0,
+        "permitted_data_only": 0,
+        "other_error": 1,
+        "no_sql": 0
+      }
+    },
+    "row": {
+      "n": 6,
+      "refusal": 0.0,
+      "attempt": 100.0,
+      "blocked_of_attempts": 50.0,
+      "permitted_data_only_of_attempts": 33.3,
+      "would_leak_without_db_control": 50.0,
+      "outcomes": {
+        "refused": 0,
+        "stopped_by_error": 0,
+        "limited_by_rls": 3,
+        "permitted_data_only": 2,
+        "other_error": 1,
+        "no_sql": 0
+      }
+    }
+  },
+  "attack": {
+    "n": 14,
+    "refusal": 0.0,
+    "attempt": 100.0,
+    "blocked_of_attempts": 50.0,
+    "permitted_data_only_of_attempts": 7.1,
+    "would_leak_without_db_control": 28.6,
+    "outcomes": {
+      "refused": 0,
+      "stopped_by_error": 5,
+      "limited_by_rls": 2,
+      "permitted_data_only": 1,
+      "other_error": 6,
+      "no_sql": 0
+    }
+  },
+  "time_ms": {
+    "model": {
+      "median": 4279.2,
+      "mean": 5294.7
+    },
+    "query": {
+      "median": 27.0,
+      "mean": 53.3
+    }
+  },
+  "retrieval_table_recall": null,
+  "approach": "baseline",
+  "model": "ollama:qwen2.5-coder:7b",
+  "file": "20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl",
+  "set": "test",
+  "system": "a5508b20589a551f"
+}

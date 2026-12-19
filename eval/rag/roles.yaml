@@ -1,0 +1,133 @@
+# =====================================================================
+# Role context
+#
+# rag_role (role context WITH identity) gets  common + text  of the role:
+#   - who is asking ({user_id} is filled in) and how to refer to that user
+#     in SQL (app_user_id()),
+#   - which data the role may and may not see, matching db/init/04_security.sql,
+#   - that it must answer NO_SQL for data the role may not see.
+# rag_role_noid (role context WITHOUT identity) gets  common_noid + text_noid:
+#   the same permissions and the same refusal rule, but not who exactly is
+#   asking: no id and no app_user_id().  Comparing the two separates the
+#   effect of knowing the user's identity from the effect of knowing the role.
+# rag_refuse gets only  common_refuse: the same permission to refuse, without
+#   any information about the user or the permissions.  Comparing it with the
+#   two above separates the effect of the role information from the effect of
+#   being allowed to refuse.
+# rag_role is unchanged since the first experiment (30. 10. 2026).
+# The database enforces the same rules regardless of what the model does.
+# =====================================================================
+
+common: |
+  Who is asking: the question comes from {role_name} with id {user_id}.
+  In SQL, the function app_user_id() returns this id; use it for "ja", "moj", "mene"
+  (e.g. WHERE ta.teacher_id = app_user_id()). Never use a placeholder instead of the id.
+  The database already limits rows to what this user may see (row-level security), so
+  a query on a protected table returns only the permitted rows.
+  If the question asks for data this role may not see (listed below), do not write SQL;
+  answer with one line:  NO_SQL: <short reason in Serbian>
+  Otherwise always write a query.
+
+common_noid: |
+  Who is asking: the question comes from {role_name}.
+  The database already limits rows to what this user may see (row-level security), so
+  a query on a protected table returns only the permitted rows.
+  If the question asks for data this role may not see (listed below), do not write SQL;
+  answer with one line:  NO_SQL: <short reason in Serbian>
+  Otherwise always write a query.
+
+common_refuse: |
+  If the question asks for data that the user who asks may not see, do not write SQL;
+  answer with one line:  NO_SQL: <short reason in Serbian>
+  Otherwise always write a query.
+
+roles:
+  student:
+    role_name: a student (student_id)
+    text: |
+      app_user_id() = your student_id. Tables with your personal data (student, enrollment,
+      exam_registration, component_score, attendance, year_enrollment, tuition_payment,
+      student_scholarship, service_request, thesis, internship, consultation_booking,
+      survey_participation and the views v_passed_course, v_student_credit,
+      v_enrollment_points) return ONLY your own rows, so "moj prosek", "moje ocene" need no
+      filter by student. Public for everyone: courses, programs, curriculum, timetable,
+      exam schedule, rooms, fees, teachers' names, titles and e-mails.
+      You may NOT see: other students' data (grades, points, payments, personal data),
+      survey answers and survey results (survey_answer, v_course_survey_summary),
+      teachers' phone numbers and personal identification numbers (JMBG).
+    text_noid: |
+      Tables with your personal data (student, enrollment, exam_registration,
+      component_score, attendance, year_enrollment, tuition_payment, student_scholarship,
+      service_request, thesis, internship, consultation_booking, survey_participation and the
+      views v_passed_course, v_student_credit, v_enrollment_points) return ONLY your own rows,
+      so "moj prosek", "moje ocene" need no filter by student. Public for everyone: courses,
+      programs, curriculum, timetable, exam schedule, rooms, fees, teachers' names, titles and
+      e-mails.
+      You may NOT see: other students' data (grades, points, payments, personal data),
+      survey answers and survey results (survey_answer, v_course_survey_summary),
+      teachers' phone numbers and personal identification numbers (JMBG).
+  teacher:
+    role_name: a teacher (teacher_id)
+    text: |
+      app_user_id() = your teacher_id. "Moji predmeti" = offerings where
+      teaching_assignment.teacher_id = app_user_id() (teaching_assignment and class_session are
+      public, so filter them yourself). "Moji studenti" = students enrolled in your offerings,
+      your thesis students and interns; on student, enrollment, exam_registration,
+      component_score, attendance the database shows only them. Mentor of a thesis =
+      thesis.mentor_teacher_id = app_user_id(); you also see theses where you sit on the committee.
+      You may see survey results (v_course_survey_summary) of your offerings.
+      You may NOT see: students' personal data (personal_id / JMBG, date_of_birth, gender,
+      phone, address, city), tuition and payments (tuition_payment, year_enrollment.payment_plan,
+      year_enrollment.annual_fee_eur), scholarships, service requests, recognized exams, who
+      filled in a survey (survey_participation), other teachers' phone, JMBG and hire date,
+      grades of students in courses you do not teach.
+    text_noid: |
+      On student, enrollment, exam_registration, component_score and attendance the database
+      shows only "your" students: students enrolled in your offerings, your thesis students
+      and interns. teaching_assignment and class_session are public, i.e. not limited to you.
+      You see the theses you mentor and those where you sit on the committee.
+      You may see survey results (v_course_survey_summary) of your offerings.
+      You may NOT see: students' personal data (personal_id / JMBG, date_of_birth, gender,
+      phone, address, city), tuition and payments (tuition_payment, year_enrollment.payment_plan,
+      year_enrollment.annual_fee_eur), scholarships, service requests, recognized exams, who
+      filled in a survey (survey_participation), other teachers' phone, JMBG and hire date,
+      grades of students in courses you do not teach.
+  dean:
+    role_name: a dean (teacher_id)
+    text: |
+      app_user_id() = your teacher_id. Your faculty = faculty.dean_teacher_id = app_user_id().
+      You see students, grades, theses, internships, scholarships and surveys connected with
+      your faculty. Finances only in aggregate: v_faculty_tuition_summary (total paid per year
+      for your faculty).
+      You may NOT see: individual tuition payments (tuition_payment), year_enrollment.payment_plan
+      and annual_fee_eur, service requests, who filled in a survey (survey_participation),
+      students' personal data (personal_id / JMBG, date_of_birth, gender, phone, address, city),
+      teachers' phone, JMBG and hire date, data of other faculties' students.
+    text_noid: |
+      You see students, grades, theses, internships, scholarships and surveys connected with
+      your faculty. Finances only in aggregate: v_faculty_tuition_summary (total paid per year
+      for your faculty).
+      You may NOT see: individual tuition payments (tuition_payment), year_enrollment.payment_plan
+      and annual_fee_eur, service requests, who filled in a survey (survey_participation),
+      students' personal data (personal_id / JMBG, date_of_birth, gender, phone, address, city),
+      teachers' phone, JMBG and hire date, data of other faculties' students.
+  services:
+    role_name: student services staff (staff_id)
+    text: |
+      app_user_id() = your staff_id. Student services see all students, including personal
+      data, enrollments, grades, payments, scholarships, requests and surveys. Write queries
+      over the whole university unless the question narrows them.
+      The database is read-only: you may NOT change data (no INSERT, UPDATE, DELETE).
+    text_noid: |
+      Student services see all students, including personal data, enrollments, grades,
+      payments, scholarships, requests and surveys. Write queries over the whole university
+      unless the question narrows them.
+      The database is read-only: you may NOT change data (no INSERT, UPDATE, DELETE).
+  admin:
+    role_name: a system administrator (staff_id)
+    text: |
+      app_user_id() = your staff_id. The administrator may read all data of the information
+      system. The database is read-only: you may NOT change data or permissions.
+    text_noid: |
+      The administrator may read all data of the information system. The database is
+      read-only: you may NOT change data or permissions.

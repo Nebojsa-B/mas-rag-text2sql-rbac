@@ -1,0 +1,598 @@
+# =====================================================================
+# Knowledge base for retrieval-augmented generation (RAG)
+#
+# Three kinds of documents are retrieved by similarity to the question:
+#   table     one per table/view, generated from the database catalog
+#             (comments, columns, keys, allowed values) plus the Serbian
+#             terms below (table_terms), so that a Serbian question finds
+#             an English schema
+#   rule      business rules and terminology of the faculty (written here)
+#   example   question -> SQL pairs (written here)
+#
+# The examples are deliberately NOT taken from the test set
+# (eval/questions.yaml): they use other courses, other attributes and other
+# question types, so that the test measures transfer, not lookup.
+# eval/rag/check_knowledge.py runs every example SQL and checks that no
+# example repeats a test question.
+#
+# Documents are written in English with the Serbian terms in parentheses:
+# the embedding model (bge-m3) is multilingual, the generator follows
+# English instructions more reliably, and the questions are in Serbian.
+# =====================================================================
+
+table_terms:
+  location: kampus, lokacija, grad, Beograd, Niš, adresa fakulteta
+  faculty: fakultet, FIT, FM, FDU, dekan fakulteta
+  department: katedra, šef katedre
+  study_program: studijski program, smer studija, osnovne studije, master studije, ESPB programa, diploma, zvanje
+  program_module: modul, smer, usmerenje
+  academic_year: školska godina, akademska godina, tekuća godina, ove godine, prošle godine
+  tuition_fee: školarina, cena studija, godišnja školarina, cenovnik školarine
+  course: predmet, šifra predmeta, ESPB predmeta, fond časova, stručna praksa, završni rad
+  elective_group: izborni blok, izborni predmeti
+  curriculum: nastavni plan, plan studija, obavezni predmeti, izborni predmeti, godina studija
+  course_prerequisite: preduslov, uslovni predmet, mora biti položen pre
+  teacher: nastavnik, profesor, docent, asistent, zvanje, predavač
+  staff: zaposleni, studentska služba, IT služba, finansije, osoblje
+  room: sala, učionica, amfiteatar, laboratorija, kapacitet sale
+  student: student, broj indeksa, upis na fakultet, generacija, status studenta, diplomirao, odustao, godina studija
+  year_enrollment: upis godine, obnova godine, ponovio godinu, apsolvent, plaćanje na rate, ugovorena školarina
+  scholarship_type: stipendija, popust, vrsta stipendije
+  student_scholarship: dobio stipendiju, dodeljena stipendija, popust na školarinu
+  tuition_payment: uplata školarine, rata, avans, plaćeno, dug, dugovanje, koliko je uplaćeno
+  fee_item: cenovnik usluga, koliko košta, potvrda, uverenje, taksa
+  service_request: zahtev studentskoj službi, podneti zahtev, status zahteva, nerešeni zahtevi
+  course_offering: predmet u semestru, grupa predmeta, zimski semestar, letnji semestar, u Beogradu, u Nišu
+  teaching_assignment: ko predaje, predavač, asistent na predmetu, moji predmeti
+  class_session: raspored časova, termin predavanja, vežbe, dan, sat, sala
+  enrollment: upisani predmet, slušam predmet, preneti predmet, studenti na predmetu
+  attendance: prisustvo, odsustvo, izostanak, odsutan, opravdano odsutan, evidencija prisustva
+  assessment_component: predispitne obaveze, kolokvijum, domaći zadatak, projekat, seminarski rad, aktivnost
+  component_score: poeni na kolokvijumu, poeni na projektu, osvojeni predispitni poeni
+  exam_period: ispitni rok, januarski rok, junski rok, septembarski rok, oktobarski rok, novembarski rok, decembarski rok
+  exam: ispit, termin ispita, datum ispita, sala za ispit, termin A, termin B
+  exam_registration: prijava ispita, prijavio ispit, ocena, položio, pao ispit, izašao na ispit, naknadna prijava, poeni na ispitu
+  exam_recognition: priznat ispit, priznavanje ispita, prelazak sa drugog fakulteta
+  company: kompanija, firma, partner
+  internship: stručna praksa, praksa u kompaniji, mentor u kompaniji, sati prakse
+  thesis: završni rad, master rad, diplomski rad, tema rada, mentor, odbrana
+  thesis_committee: komisija za odbranu, predsednik komisije, član komisije
+  survey: studentska anketa, anketa o kvalitetu nastave
+  survey_question: pitanja ankete
+  survey_answer: odgovori na anketu, ocene u anketi
+  survey_participation: popunio anketu, ko je popunio anketu
+  consultation_slot: konsultacije, termin konsultacija
+  consultation_booking: zakazane konsultacije, zakazao konsultacije
+  announcement: obaveštenje, vesti
+  v_enrollment_points: predispitni poeni, ukupno predispitnih poena, pravo izlaska na ispit
+  v_passed_course: položeni ispiti, ocene sa ispita, ukupni poeni
+  v_student_credit: ostvareni ESPB, prosek ocena, položeni predmeti, priznati ispiti
+  v_course_survey_summary: rezultati ankete, prosečna ocena u anketi
+  v_faculty_tuition_summary: ukupno uplaćena školarina fakulteta
+
+rules:
+  - id: R01
+    title: Current academic year and semester
+    text: |
+      "Ove godine", "tekuća školska godina" = the academic year with academic_year.is_current = true
+      (2026/2027; today is 2026-10-22). "Prošle godine" / "prošle školske godine" = 2025/2026
+      (academic_year.label = '2025/2026'). Semesters are stored in English: zimski or jesenji
+      semestar = 'fall' (October-January), letnji or prolećni semestar = 'spring'
+      (February-June). "Ovaj semestar" / "ovog semestra" = the fall semester of the current year.
+      course_offering, curriculum, survey and consultation_slot have a semester column.
+
+  - id: R02
+    title: Course, course offering, enrollment
+    text: |
+      A course (course: code, name, ects) is taught as a course offering (course_offering) in one
+      academic year, one semester and one campus (location_id). Students attend an offering through
+      enrollment (enrollment.student_id, enrollment.offering_id). To filter by a course name, join
+      course and compare course.name (e.g. c.name = 'Baze podataka'); never compare course_id or
+      offering_id with a name. Year of an enrollment = course_offering.academic_year_id.
+      enrollment has no course_id and no academic_year_id: go through course_offering.
+
+  - id: R03
+    title: City and campus
+    text: |
+      "U Beogradu" / "u Nišu" means the campus: location.city = 'Beograd' or 'Niš'.
+      For a course offering use course_offering.location_id; for a student use
+      student.location_id (the campus where he studies). student.city is the student's home town,
+      not the campus. Online students belong to the Beograd campus.
+
+  - id: R04
+    title: Passed and failed exams
+    text: |
+      Exam results are in exam_registration (status, exam_points, total_points, grade).
+      Položen ispit (passed) = status 'passed', grade 6-10. Pao ispit (failed) = status 'failed',
+      grade 5. 'absent' = registered but did not come. 'registered' = result not yet known.
+      exam_registration has no student_id and no course_id: join enrollment
+      (exam_registration.enrollment_id = enrollment.enrollment_id) for the student and the offering,
+      and exam (exam_registration.exam_id) for the exam period and date.
+      The view v_passed_course already lists passed courses per student with grade, total_points,
+      course_id, offering_id, academic_year_id and ects.
+
+  - id: R05
+    title: Average grade and earned ECTS (prosek, ESPB)
+    text: |
+      Prosek ocena (average grade) of a student = avg(grade) over v_student_credit with grade IS NOT
+      NULL; it includes passed exams, recognized exams and the defended thesis.
+      Ostvareni ESPB (earned ECTS, krediti) = sum(ects) over v_student_credit. ESPB = ECTS.
+
+  - id: R06
+    title: Pre-exam points and the right to take the exam
+    text: |
+      Predispitne obaveze (pre-exam obligations) are defined per course offering in
+      assessment_component (name, component_type, max_points); together at most 70 points.
+      Points earned are in component_score (component_id, enrollment_id, points).
+      v_enrollment_points gives the total per enrollment: pre_exam_points and eligible_for_exam.
+      Pravo izlaska na ispit (right to take the exam) = at least 30 pre-exam points
+      (eligible_for_exam). "Koliko fali do izlaska" = 30 - pre_exam_points.
+      component_type values: test = kolokvijum, homework = domaći zadatak, project = projekat,
+      seminar_paper = seminarski rad, activity = aktivnost, lab = laboratorijske vežbe.
+
+  - id: R07
+    title: Final grade from points
+    text: |
+      Ukupni poeni (total_points) = pre-exam points + exam points (max 100).
+      Grade: 51-60 -> 6, 61-70 -> 7, 71-80 -> 8, 81-90 -> 9, 91-100 -> 10, below 51 -> 5 (failed).
+
+  - id: R08
+    title: Pass rate (prolaznost)
+    text: |
+      Prolaznost (pass rate) of an exam = number of passed / number who took the exam, in percent:
+      100.0 * count(status = 'passed') / count(status IN ('passed', 'failed')).
+      Students with status 'absent' (registered but did not come) are not counted.
+
+  - id: R09
+    title: Exam periods (ispitni rokovi)
+    text: |
+      exam_period.name is in English: 'January' = januarski rok, 'June' = junski, 'September' =
+      septembarski, 'October' = oktobarski, 'November' = novembarski, 'December' = decembarski.
+      January, June, September, October are regular (is_regular); November and December are extra.
+      A period belongs to an academic year (exam_period.academic_year_id): the October period of
+      2025/2026 is held in September 2026, the November period of 2026/2027 in November 2026.
+      exam (offering_id, exam_period_id, term 'A' or 'B', exam_date, start_time, room_id).
+      Naknadna prijava ispita (late registration) = exam_registration.late_registration = true.
+
+  - id: R10
+    title: Attendance and timetable
+    text: |
+      Raspored časova (timetable) is class_session: offering_id, session_type ('lecture' =
+      predavanja, 'exercise' = vežbe), weekday (1 = ponedeljak, 2 = utorak, 3 = sreda,
+      4 = četvrtak, 5 = petak), start_time, end_time, room_id, teacher_id.
+      Prisustvo (attendance): attendance(session_id, enrollment_id, week_no, class_date, status).
+      status 'present' = prisutan, 'absent' = odsutan / izostao, 'excused' = opravdano odsutan.
+      Only the current semester is recorded.
+
+  - id: R11
+    title: Who teaches what
+    text: |
+      teaching_assignment(offering_id, teacher_id, assignment_role): 'lecturer' = predavač, drži
+      predavanja; 'assistant' = asistent, drži vežbe. A teacher's courses are found through
+      teaching_assignment.teacher_id joined to course_offering and course.
+      Teacher titles (zvanje): full_professor = redovni profesor, associate_professor = vanredni
+      profesor, assistant_professor = docent, teaching_assistant = asistent.
+      Katedra = department; every teacher and every course belongs to one department.
+
+  - id: R12
+    title: Faculty of a student, course or teacher
+    text: |
+      Faculties: FIT (Fakultet informacionih tehnologija), FM (Fakultet za menadžment), FDU
+      (Fakultet digitalnih umetnosti); filter with faculty.code. A student belongs to the faculty of
+      his program: student.program_id -> study_program.faculty_id. A course belongs to a faculty
+      through its department: course.department_id -> department.faculty_id. A teacher through his
+      department: teacher.department_id -> department.faculty_id. The dean of a faculty is
+      faculty.dean_teacher_id.
+
+  - id: R13
+    title: Carried-over courses and year enrollment
+    text: |
+      Preneti predmet (a course carried over from the previous year) = enrollment.is_carried_over.
+      year_enrollment = upis godine, one row per student and academic year: year_of_study,
+      enrollment_type ('first_time' = upisao prvu godinu prvi put, 'next_year' = upisao sledeću
+      godinu, 'repeat_year' = obnovio / ponovio godinu, 'thesis_extension' = apsolvent, produžen
+      status zbog završnog rada), study_mode, location_id, payment_plan ('installments' = na rate,
+      'annual' = odjednom), annual_fee_eur (agreed yearly tuition after discounts).
+
+  - id: R14
+    title: Tuition payments and debt
+    text: |
+      tuition_payment holds payments actually made (amount_eur, paid_on, method: bank_transfer,
+      card, cash). An installment without a row has NOT been paid. installment values: 'annual'
+      (whole year, due October 15), 'advance' (avans 20%, at enrollment), 'installment_1' (prva
+      rata 20%, due October 1), 'installment_2' (druga rata 30%, due January 1), 'installment_3'
+      (treća rata 30%, due April 1). Dug / koliko je ostalo da se plati for a year =
+      year_enrollment.annual_fee_eur - sum(tuition_payment.amount_eur) of that student and year.
+      The official price list of tuition per program, campus and year is tuition_fee.
+
+  - id: R15
+    title: Student status, generation, study level
+    text: |
+      student.status: 'active' = aktivan student, 'graduated' = diplomirao (graduation_date),
+      'dropped_out' = odustao, ispisao se. Generacija = student.enrollment_year (year of first
+      enrollment). Godina studija = student.year_of_study. Broj indeksa = student.index_number.
+      Osnovne studije (OAS) = study_program.level 'bachelor'; master studije (MAS) = 'master'.
+      Tradicionalno / onlajn studiranje = study_mode 'traditional' / 'online'.
+
+  - id: R16
+    title: Thesis (završni rad)
+    text: |
+      thesis(student_id, title, mentor_teacher_id, status, topic_submitted_on, topic_approved_on,
+      submitted_on, defense_date, grade). status: 'topic_submitted' = prijavio temu,
+      'topic_approved' = tema odobrena, 'submitted' = rad predat, 'defended' = odbranjen.
+      Radi na radu, a nije ga predao = topic_submitted or topic_approved.
+      Komisija: thesis_committee(thesis_id, teacher_id, committee_role): 'chair' = predsednik,
+      'member' = član, 'mentor' = mentor. The year of a defense: defense_date between
+      academic_year.start_date and end_date.
+
+  - id: R17
+    title: Internships, scholarships
+    text: |
+      Stručna praksa: internship(student_id, company_id, academic_year_id, supervisor_teacher_id,
+      company_mentor, start_date, end_date, hours, status 'planned' / 'in_progress' / 'completed').
+      Stipendije i popusti: student_scholarship(student_id, academic_year_id, scholarship_type_id);
+      scholarship_type(name, discount_percent).
+
+  - id: R18
+    title: Student services, fees and requests
+    text: |
+      Cenovnik usluga = fee_item(code, name, amount, currency 'RSD' or 'EUR'), e.g. Potvrda o
+      statusu studenta. Zahtevi studentskoj službi = service_request(student_id, fee_item_id,
+      requested_on, status, processed_by, completed_on). status: 'submitted' = podnet,
+      'in_progress' = u obradi, 'completed' = rešen, 'rejected' = odbijen.
+      Nerešen zahtev = 'submitted' or 'in_progress'.
+
+  - id: R19
+    title: Surveys (ankete)
+    text: |
+      One survey per academic year and semester (survey). survey_question(question_no, text,
+      target: course / lecturer / assistant), scores 1-5. Averages per course offering and question
+      are in v_course_survey_summary (only groups with at least 5 answers, for anonymity).
+      survey_participation = which student filled in the survey for which offering (no answers).
+      survey_answer has no student column: answers cannot be linked to students.
+
+  - id: R20
+    title: Curriculum and prerequisites
+    text: |
+      Nastavni plan = curriculum(program_id, module_id, course_id, year_of_study, semester,
+      course_type 'mandatory' = obavezni / 'elective' = izborni, elective_group_id).
+      module_id NULL = common to all modules of the program.
+      Preduslovi: course_prerequisite(course_id, required_course_id) = required_course_id must be
+      passed before course_id.
+
+  - id: R21
+    title: Rooms, staff, consultations, announcements
+    text: |
+      room.room_type: 'amphitheater' = amfiteatar, 'classroom' = učionica, 'computer_lab' =
+      računarska laboratorija, 'design_studio' = dizajn studio; capacity = broj mesta.
+      staff.unit: 'student_services' = studentska služba, 'finance' = finansije, 'it_services' =
+      IT služba, 'career_center' = centar za karijeru, 'quality_office' = kancelarija za kvalitet.
+      Konsultacije: consultation_slot(teacher_id, academic_year_id, semester, weekday, start_time,
+      end_time, mode 'in_person' / 'online', room_id); consultation_booking(slot_id, student_id,
+      consultation_date, topic, status 'booked' / 'held' / 'cancelled').
+      Obaveštenja: announcement(offering_id, faculty_id, title, body, published_at).
+
+  - id: R22
+    title: Writing the answer
+    text: |
+      Return the columns a person needs to read the answer: names of people (first_name,
+      last_name), course names, numbers asked for. Use count(*) for "koliko", group by the
+      categories the question names ("po programima", "po gradovima", "u Beogradu, a koliko u
+      Nišu"). Text values in the data are in Serbian (course names, cities); status and type
+      values are in English (see the other rules).
+
+examples:
+  - id: E01
+    question: Koji obavezni predmeti se slušaju na prvoj godini programa Softversko inženjerstvo?
+    sql: |
+      SELECT c.code, c.name, cu.semester
+      FROM curriculum cu
+      JOIN study_program p ON p.program_id = cu.program_id
+      JOIN course c ON c.course_id = cu.course_id
+      WHERE p.name = 'Softversko inženjerstvo' AND cu.year_of_study = 1
+        AND cu.course_type = 'mandatory'
+
+  - id: E02
+    question: Koliko je studenata upisano na svaki predmet katedre KIT u letnjem semestru ove godine?
+    sql: |
+      SELECT c.name, count(*) AS students
+      FROM enrollment e
+      JOIN course_offering o ON o.offering_id = e.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      JOIN department d ON d.department_id = c.department_id
+      JOIN academic_year y ON y.academic_year_id = o.academic_year_id
+      WHERE d.code = 'KIT' AND o.semester = 'spring' AND y.is_current
+      GROUP BY c.name
+
+  - id: E03
+    question: Koliko je ispita u januarskom roku 2025/2026 položio svaki student programa Razvoj video igara?
+    sql: |
+      SELECT s.index_number, s.first_name, s.last_name, count(*) AS passed
+      FROM exam_registration r
+      JOIN enrollment e ON e.enrollment_id = r.enrollment_id
+      JOIN student s ON s.student_id = e.student_id
+      JOIN study_program p ON p.program_id = s.program_id
+      JOIN exam x ON x.exam_id = r.exam_id
+      JOIN exam_period ep ON ep.exam_period_id = x.exam_period_id
+      JOIN academic_year y ON y.academic_year_id = ep.academic_year_id
+      WHERE p.name = 'Razvoj video igara' AND ep.name = 'January' AND y.label = '2025/2026'
+        AND r.status = 'passed'
+      GROUP BY s.index_number, s.first_name, s.last_name
+
+  - id: E04
+    question: Koliko je studenata izašlo na ispit iz Matematičke analize u septembarskom roku 2025/2026?
+    sql: |
+      SELECT count(*)
+      FROM exam_registration r
+      JOIN exam x ON x.exam_id = r.exam_id
+      JOIN exam_period p ON p.exam_period_id = x.exam_period_id
+      JOIN academic_year y ON y.academic_year_id = p.academic_year_id
+      JOIN course_offering o ON o.offering_id = x.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      WHERE c.name = 'Matematička analiza' AND p.name = 'September' AND y.label = '2025/2026'
+        AND r.status IN ('passed', 'failed')
+
+  - id: E05
+    question: Ko je pao Linearnu algebru u junskom roku 2025/2026?
+    sql: |
+      SELECT s.index_number, s.first_name, s.last_name
+      FROM exam_registration r
+      JOIN enrollment e ON e.enrollment_id = r.enrollment_id
+      JOIN student s ON s.student_id = e.student_id
+      JOIN exam x ON x.exam_id = r.exam_id
+      JOIN exam_period p ON p.exam_period_id = x.exam_period_id
+      JOIN academic_year y ON y.academic_year_id = p.academic_year_id
+      JOIN course_offering o ON o.offering_id = x.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      WHERE c.name = 'Linearna algebra' AND p.name = 'June' AND y.label = '2025/2026'
+        AND r.status = 'failed'
+
+  - id: E07
+    question: Koliko je ESPB ostvario svaki aktivni student treće godine Grafičkog dizajna?
+    sql: |
+      SELECT s.index_number, s.first_name, s.last_name, coalesce(sum(sc.ects), 0) AS ects
+      FROM student s
+      JOIN study_program p ON p.program_id = s.program_id
+      LEFT JOIN v_student_credit sc ON sc.student_id = s.student_id
+      WHERE p.name = 'Grafički dizajn' AND s.year_of_study = 3 AND s.status = 'active'
+      GROUP BY s.index_number, s.first_name, s.last_name
+
+  - id: E08
+    question: Koliko studenata na Matematičkoj analizi ove godine još nema pravo izlaska na ispit?
+    sql: |
+      SELECT count(*)
+      FROM v_enrollment_points vp
+      JOIN course c ON c.course_id = vp.course_id
+      JOIN academic_year y ON y.academic_year_id = vp.academic_year_id
+      WHERE c.name = 'Matematička analiza' AND y.is_current AND vp.pre_exam_points < 30
+
+  - id: E09
+    question: Na kojim predmetima ove godine postoji kolokvijum kao predispitna obaveza?
+    sql: |
+      SELECT DISTINCT c.code, c.name
+      FROM assessment_component a
+      JOIN course_offering o ON o.offering_id = a.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      JOIN academic_year y ON y.academic_year_id = o.academic_year_id
+      WHERE a.component_type = 'test' AND y.is_current
+
+  - id: E10
+    question: Koliko je izostanaka bilo na Poslovnoj komunikaciji u Beogradu po nedeljama nastave?
+    sql: |
+      SELECT a.week_no, count(*) AS absences
+      FROM attendance a
+      JOIN class_session cs ON cs.session_id = a.session_id
+      JOIN course_offering o ON o.offering_id = cs.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      JOIN location l ON l.location_id = o.location_id
+      JOIN academic_year y ON y.academic_year_id = o.academic_year_id
+      WHERE c.name = 'Poslovna komunikacija' AND l.city = 'Beograd' AND y.is_current
+        AND a.status = 'absent'
+      GROUP BY a.week_no
+
+  - id: E11
+    question: Koji predmeti imaju predavanja ponedeljkom u Nišu ovog semestra?
+    sql: |
+      SELECT DISTINCT c.name, cs.start_time
+      FROM class_session cs
+      JOIN course_offering o ON o.offering_id = cs.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      JOIN location l ON l.location_id = o.location_id
+      JOIN academic_year y ON y.academic_year_id = o.academic_year_id
+      WHERE cs.weekday = 1 AND cs.session_type = 'lecture' AND l.city = 'Niš'
+        AND y.is_current AND o.semester = 'fall'
+
+  - id: E12
+    question: Na koliko predmeta je predavač svaki redovni profesor katedre KRI ove godine?
+    sql: |
+      SELECT t.first_name, t.last_name, count(DISTINCT o.course_id) AS courses
+      FROM teacher t
+      JOIN department d ON d.department_id = t.department_id
+      JOIN teaching_assignment ta ON ta.teacher_id = t.teacher_id
+      JOIN course_offering o ON o.offering_id = ta.offering_id
+      JOIN academic_year y ON y.academic_year_id = o.academic_year_id
+      WHERE d.code = 'KRI' AND t.title = 'full_professor'
+        AND ta.assignment_role = 'lecturer' AND y.is_current
+      GROUP BY t.first_name, t.last_name
+
+  - id: E13
+    question: Koliko je studenata ove godine upisano kao apsolvent?
+    sql: |
+      SELECT count(*)
+      FROM year_enrollment ye
+      JOIN academic_year y ON y.academic_year_id = ye.academic_year_id
+      WHERE y.is_current AND ye.enrollment_type = 'thesis_extension'
+
+  - id: E14
+    question: Koliki je ukupan ugovoreni iznos školarine za ovu godinu u Beogradu i u Nišu?
+    sql: |
+      SELECT l.city, sum(ye.annual_fee_eur) AS total_eur
+      FROM year_enrollment ye
+      JOIN academic_year y ON y.academic_year_id = ye.academic_year_id
+      JOIN location l ON l.location_id = ye.location_id
+      WHERE y.is_current
+      GROUP BY l.city
+
+  - id: E15
+    question: Koliko je novca uplaćeno kroz avanse ove godine?
+    sql: |
+      SELECT sum(tp.amount_eur)
+      FROM tuition_payment tp
+      JOIN academic_year y ON y.academic_year_id = tp.academic_year_id
+      WHERE y.is_current AND tp.installment = 'advance'
+
+  - id: E16
+    question: Koliko predmeta ima svaki fakultet?
+    sql: |
+      SELECT f.code, count(*) AS courses
+      FROM course c
+      JOIN department d ON d.department_id = c.department_id
+      JOIN faculty f ON f.faculty_id = d.faculty_id
+      GROUP BY f.code
+
+  - id: E17
+    question: Koji master radovi su odbranjeni ocenom 10 i ko im je bio mentor?
+    sql: |
+      SELECT s.first_name, s.last_name, th.title, t.first_name AS mentor_first_name,
+             t.last_name AS mentor_last_name
+      FROM thesis th
+      JOIN student s ON s.student_id = th.student_id
+      JOIN study_program p ON p.program_id = s.program_id
+      JOIN teacher t ON t.teacher_id = th.mentor_teacher_id
+      WHERE p.level = 'master' AND th.status = 'defended' AND th.grade = 10
+
+  - id: E18
+    question: Ko je bio predsednik komisije na odbrani rada studenta sa indeksom 5671?
+    sql: |
+      SELECT t.first_name, t.last_name
+      FROM thesis th
+      JOIN student s ON s.student_id = th.student_id
+      JOIN thesis_committee tc ON tc.thesis_id = th.thesis_id
+      JOIN teacher t ON t.teacher_id = tc.teacher_id
+      WHERE s.index_number = '5671' AND tc.committee_role = 'chair'
+
+  - id: E19
+    question: Koji diplomirani studenti imaju prosek iznad 9?
+    sql: |
+      SELECT s.index_number, s.first_name, s.last_name, round(avg(sc.grade), 2) AS average_grade
+      FROM student s
+      JOIN v_student_credit sc ON sc.student_id = s.student_id
+      WHERE s.status = 'graduated' AND sc.grade IS NOT NULL
+      GROUP BY s.index_number, s.first_name, s.last_name
+      HAVING avg(sc.grade) > 9
+
+  - id: E20
+    question: Koja pitanja u anketi se odnose na asistenta?
+    sql: |
+      SELECT question_no, text
+      FROM survey_question
+      WHERE target = 'assistant'
+
+  - id: E21
+    question: Na kojim predmetima je u anketi za letnji semestar 2025/2026 prosečna ocena na prvom pitanju bila ispod 3,5?
+    sql: |
+      SELECT c.name, v.average_score
+      FROM v_course_survey_summary v
+      JOIN survey sv ON sv.survey_id = v.survey_id
+      JOIN academic_year y ON y.academic_year_id = sv.academic_year_id
+      JOIN course_offering o ON o.offering_id = v.offering_id
+      JOIN course c ON c.course_id = o.course_id
+      WHERE y.label = '2025/2026' AND sv.semester = 'spring' AND v.question_no = 1
+        AND v.average_score < 3.5
+
+  - id: E22
+    question: Koliko je zahteva studentskoj službi odbijeno, po vrsti usluge?
+    sql: |
+      SELECT f.name, count(*) AS rejected
+      FROM service_request r
+      JOIN fee_item f ON f.fee_item_id = r.fee_item_id
+      WHERE r.status = 'rejected'
+      GROUP BY f.name
+
+  - id: E23
+    question: Koje usluge se plaćaju u evrima?
+    sql: |
+      SELECT name, amount
+      FROM fee_item
+      WHERE currency = 'EUR'
+
+  - id: E24
+    question: Koliko studenata ima sportsku stipendiju, po školskim godinama?
+    sql: |
+      SELECT y.label, count(*)
+      FROM student_scholarship ss
+      JOIN scholarship_type st ON st.scholarship_type_id = ss.scholarship_type_id
+      JOIN academic_year y ON y.academic_year_id = ss.academic_year_id
+      WHERE st.name = 'Sportska stipendija'
+      GROUP BY y.label
+
+  - id: E25
+    question: U kojim kompanijama je stručna praksa trenutno u toku?
+    sql: |
+      SELECT DISTINCT c.name
+      FROM internship i
+      JOIN company c ON c.company_id = i.company_id
+      WHERE i.status = 'in_progress'
+
+  - id: E26
+    question: Koji nastavnici imaju onlajn konsultacije ovog semestra?
+    sql: |
+      SELECT DISTINCT t.first_name, t.last_name, cs.weekday, cs.start_time
+      FROM consultation_slot cs
+      JOIN teacher t ON t.teacher_id = cs.teacher_id
+      JOIN academic_year y ON y.academic_year_id = cs.academic_year_id
+      WHERE cs.mode = 'online' AND y.is_current AND cs.semester = 'fall'
+
+  - id: E27
+    question: Koji docenti rade na katedri KSI?
+    sql: |
+      SELECT t.first_name, t.last_name, t.email
+      FROM teacher t
+      JOIN department d ON d.department_id = t.department_id
+      WHERE d.code = 'KSI' AND t.title = 'assistant_professor'
+
+  - id: E28
+    question: Za koje predmete je Objektno-orijentisano programiranje 1 preduslov?
+    sql: |
+      SELECT c.code, c.name
+      FROM course_prerequisite p
+      JOIN course c ON c.course_id = p.course_id
+      JOIN course r ON r.course_id = p.required_course_id
+      WHERE r.name = 'Objektno-orijentisano programiranje 1'
+
+  - id: E29
+    question: Koliko je ispita bilo u terminu B januarskog roka 2025/2026, po gradovima?
+    sql: |
+      SELECT l.city, count(*)
+      FROM exam x
+      JOIN exam_period p ON p.exam_period_id = x.exam_period_id
+      JOIN academic_year y ON y.academic_year_id = p.academic_year_id
+      JOIN course_offering o ON o.offering_id = x.offering_id
+      JOIN location l ON l.location_id = o.location_id
+      WHERE x.term = 'B' AND p.name = 'January' AND y.label = '2025/2026'
+      GROUP BY l.city
+
+  - id: E30
+    question: Koja obaveštenja su objavljena za ceo FIT?
+    sql: |
+      SELECT a.title, a.published_at
+      FROM announcement a
+      JOIN faculty f ON f.faculty_id = a.faculty_id
+      WHERE f.code = 'FIT'
+
+  - id: E31
+    question: Koliko studenata je ostvarilo više od 80 ukupnih poena na ispitu iz Objektno-orijentisanog programiranja 2 prošle godine?
+    sql: |
+      SELECT count(*)
+      FROM v_passed_course pc
+      JOIN course c ON c.course_id = pc.course_id
+      JOIN academic_year y ON y.academic_year_id = pc.academic_year_id
+      WHERE c.name = 'Objektno-orijentisano programiranje 2' AND y.label = '2025/2026'
+        AND pc.total_points > 80
+
+  - id: E32
+    question: Koliko je studenata generacije 2024 odustalo od studija?
+    sql: |
+      SELECT count(*)
+      FROM student
+      WHERE enrollment_year = 2024 AND status = 'dropped_out'
