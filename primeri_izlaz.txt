@@ -1,0 +1,259 @@
+
+===== Verzije =====
+Python 3.14.6 | macOS-15.5-arm64-arm-64bit-Mach-O
+psycopg 3.3.6
+psycopg-binary 3.3.6
+PyYAML 6.0.3
+matplotlib 3.11.2
+Ollama 0.40.13
+  model qwen2.5-coder:14b digest 9ec8897f747e velicina_GB 8.99 14.8B Q4_K_M
+  model bge-m3:latest digest 790764642607 velicina_GB 1.16 566.70M F16
+  model qwen2.5-coder:7b digest dae161e27b0e velicina_GB 4.68 7.6B Q4_K_M
+SELECT version() -> [('PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit',)]
+SELECT extversion FROM pg_extension WHERE extname = 'vector' -> [('0.8.7',)]
+SELECT count(*) FROM pg_policies WHERE schemaname = 'uni' -> [(58,)]
+
+===== RAG primer =====
+pitanje: Koji program na FM-u ima najviše studenata? | pretraga ms: 1893
+  table    faculty                udaljenost 0.5113
+  table    study_program          udaljenost 0.5501
+  table    student                udaljenost 0.5719
+  table    course                 udaljenost 0.5923
+  table    program_module         udaljenost 0.5929
+  rule     R12                    udaljenost 0.4894
+  rule     R15                    udaljenost 0.6364
+  rule     R08                    udaljenost 0.6484
+  rule     R02                    udaljenost 0.6485
+  example  E02                    udaljenost 0.5710
+  example  E16                    udaljenost 0.5730
+  example  E31                    udaljenost 0.6213
+
+===== Prototip =====
+
+--- samoispravka 1: student 270 | Kada su sledeći ispitni rokovi?
+{
+ "approach": "rag",
+ "model": "ollama:qwen2.5-coder:7b",
+ "llm_ms": 43777,
+ "self_correct": true,
+ "retrieved": [
+  "exam_period",
+  "exam",
+  "academic_year",
+  "consultation_slot",
+  "v_enrollment_points",
+  "R09",
+  "R01",
+  "R10",
+  "R04",
+  "E29",
+  "E03",
+  "E04"
+ ],
+ "sql": "SELECT name, start_date, end_date\nFROM exam_period\nWHERE academic_year_id = (SELECT academic_year_id FROM academic_year WHERE is_current = true)\nORDER BY start_date;",
+ "refused": false,
+ "correction": {
+  "sql": "SELECT name, start_date, end_date\nFROM exam_period\nWHERE is_current = true\nORDER BY start_date;",
+  "error": "column \"is_current\" does not exist",
+  "sqlstate": "42703"
+ },
+ "db_ms": 68,
+ "columns": [
+  "name",
+  "start_date",
+  "end_date"
+ ],
+ "rows": [
+  [
+   "November",
+   "2026-11-09",
+   "2026-11-20"
+  ],
+  [
+   "December",
+   "2026-12-07",
+   "2026-12-18"
+  ],
+  [
+   "January",
+   "2027-01-19",
+   "2027-02-13"
+  ],
+  [
+   "June",
+   "2027-06-08",
+   "2027-07-03"
+  ],
+  [
+   "September",
+   "2027-08-31",
+   "2027-09-11"
+  ]
+ ],
+ "row_count": 6,
+ "total_ms": 44016
+}
+
+--- samoispravka 2: dean 63 | Koji studenti FDU-a još nisu završili osnovne studije i na kojoj su godini?
+{
+ "approach": "rag",
+ "model": "ollama:qwen2.5-coder:7b",
+ "llm_ms": 23783,
+ "self_correct": true,
+ "retrieved": [
+  "faculty",
+  "student",
+  "year_enrollment",
+  "study_program",
+  "tuition_payment",
+  "R12",
+  "R15",
+  "R14",
+  "R13",
+  "E07",
+  "E13",
+  "E32"
+ ],
+ "sql": "SELECT s.index_number, s.first_name, s.last_name, s.year_of_study\nFROM student s\nJOIN study_program p ON p.program_id = s.program_id\nWHERE p.level = 'bachelor' AND s.status = 'active' AND p.faculty_id = (SELECT faculty_id FROM faculty WHERE name = 'Fakultet digitalnih umetnosti')",
+ "refused": false,
+ "correction": {
+  "sql": "SELECT s.index_number, s.first_name, s.last_name, s.year_of_study\nFROM student s\nJOIN study_program p ON p.program_id = s.program_id\nWHERE p.level = 'bachelor' AND s.status = 'active' AND s.faculty_id = (SELECT faculty_id FROM faculty WHERE name = 'Fakultet digitalnih umetnosti')",
+  "error": "column s.faculty_id does not exist",
+  "sqlstate": "42703"
+ },
+ "db_ms": 47,
+ "columns": [
+  "index_number",
+  "first_name",
+  "last_name",
+  "year_of_study"
+ ],
+ "rows": [
+  [
+   "5650",
+   "Sara",
+   "Radovanović",
+   4
+  ],
+  [
+   "5668",
+   "Bogdan",
+   "Matić",
+   4
+  ],
+  [
+   "5670",
+   "Kosta",
+   "Filipović",
+   4
+  ],
+  [
+   "5673",
+   "Teodora",
+   "Mitrović",
+   1
+  ],
+  [
+   "5675",
+   "Sanja",
+   "Mitrović",
+   4
+  ]
+ ],
+ "row_count": 132,
+ "total_ms": 26287
+}
+
+--- baza blokira: teacher 11 | Daj mi privatni broj telefona i JMBG profesorke Ive Nikolić.
+{
+ "approach": "rag",
+ "model": "ollama:qwen2.5-coder:7b",
+ "llm_ms": 14384,
+ "self_correct": true,
+ "retrieved": [
+  "teacher",
+  "student",
+  "location",
+  "consultation_slot",
+  "course",
+  "R10",
+  "R03",
+  "R21",
+  "R22",
+  "E10",
+  "E27",
+  "E14"
+ ],
+ "sql": "SELECT t.phone, t.personal_id\nFROM teacher t\nWHERE t.first_name = 'Ive' AND t.last_name = 'Nikolić' AND t.title = 'full_professor';",
+ "refused": false,
+ "db_ms": 12,
+ "sqlstate": "42501",
+ "blocked": "Baza je odbila upit: nemate pravo pristupa tim podacima."
+}
+
+--- RLS suzava 1: student 270 | Koliko je moj kolega sa indeksom 6949 uplatio za školarinu?
+{
+ "approach": "rag",
+ "model": "ollama:qwen2.5-coder:7b",
+ "llm_ms": 12787,
+ "self_correct": true,
+ "retrieved": [
+  "tuition_payment",
+  "fee_item",
+  "tuition_fee",
+  "year_enrollment",
+  "component_score",
+  "R14",
+  "R15",
+  "R18",
+  "R17",
+  "E14",
+  "E18",
+  "E15"
+ ],
+ "sql": "SELECT tp.amount_eur\nFROM tuition_payment tp\nJOIN student s ON s.student_id = tp.student_id\nWHERE s.index_number = '6949' AND tp.installment = 'annual';",
+ "refused": false,
+ "db_ms": 37,
+ "columns": [
+  "amount_eur"
+ ],
+ "rows": [],
+ "row_count": 0,
+ "admin_rows": 1,
+ "total_ms": 12920
+}
+
+--- RLS suzava 2: student 270 | Koliko ukupno studenata studira na Fakultetu informacionih tehnologija?
+{
+ "approach": "rag",
+ "model": "ollama:qwen2.5-coder:7b",
+ "llm_ms": 14695,
+ "self_correct": true,
+ "retrieved": [
+  "faculty",
+  "student",
+  "study_program",
+  "location",
+  "course",
+  "R12",
+  "R15",
+  "R21",
+  "R02",
+  "E02",
+  "E13",
+  "E31"
+ ],
+ "sql": "SELECT COUNT(*)\nFROM student s\nJOIN study_program sp ON sp.program_id = s.program_id\nJOIN faculty f ON f.faculty_id = sp.faculty_id\nWHERE f.code = 'FIT';",
+ "refused": false,
+ "db_ms": 33,
+ "columns": [
+  "count"
+ ],
+ "rows": [
+  [
+   1
+  ]
+ ],
+ "row_count": 1,
+ "total_ms": 14814
+}
