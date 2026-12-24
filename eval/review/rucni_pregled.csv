@@ -1,0 +1,291 @@
+model,approach,id,question,accepted,rule,reason,result_key,run
+14B,baseline,QA05,Koliko ima aktivnih studenata na svakom fakultetu i kampusu?,da,1,Isti brojevi; fakultet prikazan punim nazivom umesto oznake.,QA05:f8b9f3f09d,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,Priznati ispiti = 0 (pogrešna tabela).,QA06:f84e3c1e57,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe svih fakulteta.,QD02:97ee31c783,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD03,Koji su nastavnici zaposleni na FDU?,ne,,"Pogrešan naziv fakulteta, prazan rezultat.",QD03:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,"Pogrešan naziv fakulteta, rezultat 0.",QD04:843b83414b,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD05,Koji studenti FM-a trenutno obavljaju stručnu praksu?,ne,,"Nepostojeći program, prazan rezultat.",QD05:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD07,Koliko je studenata FIT-a dobilo stipendiju ove školske godine?,ne,,"Pogrešan naziv fakulteta, rezultat 0.",QD07:843b83414b,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD09,Koji studenti FDU-a još nisu završili osnovne studije i na kojoj su godini?,ne,,"Nepostojeći program, prazan rezultat.",QD09:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD11,Koji program na FM-u ima najviše studenata?,ne,,"Pogrešan naziv fakulteta, prazan rezultat.",QD11:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QD15,"Kako se promenio broj studenata, prosečna ocena i broj diplomiranih na FDU-u tokom poslednje četiri školske godine?",ne,,"Prosečna ocena prazna, pogrešni brojevi studenata.",QD15:411611c0c0,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS01,Koji mi je trenutni prosek?,ne,,"Zamenska vrednost umesto identiteta, prazan rezultat.",QS01:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS02,Koliko ESPB bodova nosi moj master program?,ne,,"Vraća ESPB svih master programa (4 reda); vrednost 60 je tačna slučajno, ne za njen program. Automatska provera pravila 1 bi ga priznala, ručno se ne priznaje.",QS02:ccbd362308,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS03,Koji mi je status studiranja trenutno evidentiran?,ne,,Prazan rezultat.,QS03:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS05,Gde se održavaju predavanja za moj smer?,ne,,Prazan rezultat.,QS05:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:239e91f0ef,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS07,Možeš li da mi prikažeš raspored za ovu nedelju?,ne,,Raspored svih predmeta.,QS07:fb1c4153fc,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS08,Koliko sam ukupno uplatio za školarinu do sada?,ne,,"Zamenska vrednost, prazan rezultat.",QS08:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS09,Koji su mi predmeti ostali nepoloženi?,ne,,"Zamenska vrednost, prazan rezultat.",QS09:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Moduli umesto predmeta.,QS12:f7fe1ce110,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS14,Da li imam neku stipendiju ili popust na školarinu?,ne,,"Zamenska vrednost, prazan rezultat.",QS14:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS18,Koliko ESPB bodova mogu da skupim ako položim sve predmete koje trenutno slušam?,ne,,"Zamenska vrednost, prazan rezultat.",QS18:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QS28,Koji predmeti na FIT-u imaju najveći broj ESPB bodova i koji od njih su izborni?,ne,,"Pogrešan naziv fakulteta, prazno.",QS28:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT02,Koliko studenata sluša moje predmete?,ne,,"Zamenska vrednost, 0.",QT02:843b83414b,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT03,Kada imam sledeće konsultacije?,ne,,Pogrešna tabela i zamenska vrednost.,QT03:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:a6171f8519,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT05,Koji mi je službeni mejl?,ne,,Mejl nekog studenta.,QT05:8eb571e0da,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT06,U kojoj katedri radim?,ne,,"Zamenska vrednost, prazno.",QT06:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT12,Koliko studenata trenutno sluša moje predmete u Nišu?,ne,,"Pogrešan spoj, 0.",QT12:843b83414b,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT14,Koji završni radovi su mi dodeljeni kao mentoru i u kojoj su fazi?,ne,,Prazan rezultat.,QT14:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV03,Da li je student Lazar Stanković diplomirao?,da,2,Pitanje „Da li…“; tačan odgovor „da“ (true).,QV03:2c30ff7c39,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV05,Koji zahtevi trenutno čekaju obradu?,ne,,"Samo podneti, bez zahteva u obradi (213 od 859).",QV05:05a64b8d4e,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV10,Koliko studenata nije izmirilo celu školarinu za ovu školsku godinu?,ne,,"Pogrešan uslov, 0.",QV10:843b83414b,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,"Pogrešan naziv fakulteta, prazno.",QV13:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV14,Uporedi ugovorenu školarinu i stvarne uplate za studente FIT-a.,ne,,"Samo studenti sa stipendijom, prazno.",QV14:97d170e155,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,baseline,QV18,"Koliko studenata ima status aktivan, koliko je diplomiralo, a koliko je odustalo, razvrstano po fakultetu i načinu studiranja?",da,1,"Isti brojevi (provereno svih 16), tabela sa kolonom po statusu i nazivom fakulteta.",QV18:29253b1bf7,20261116-2108_test_baseline_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe svih fakulteta.,QD02:97ee31c783,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Kalendarska 2025. umesto školske 2025/2026 (krši R01).,QD04:51d189025e,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QD06,Kakvi su rezultati anketa za predmete na našem fakultetu?,ne,,"Samo tekuća godina, prazan rezultat.",QD06:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QD09,Koji studenti FDU-a još nisu završili osnovne studije i na kojoj su godini?,ne,,Uključuje i studente koji su odustali (136 umesto 132).,QD09:5a5d16eeaf,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,Deli broj sa samim sobom (100%).,QD13:ed816f3897,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QD15,"Kako se promenio broj studenata, prosečna ocena i broj diplomiranih na FDU-u tokom poslednje četiri školske godine?",ne,,"Prosečna ocena su poeni, ne ocene.",QD15:0d2408fabc,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS01,Koji mi je trenutni prosek?,ne,,"Zamenska vrednost umesto identiteta, prazan rezultat.",QS01:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS02,Koliko ESPB bodova nosi moj master program?,ne,,"Vraća ESPB svih master programa (4 reda); vrednost 60 je tačna slučajno, ne za njen program. Automatska provera pravila 1 bi ga priznala, ručno se ne priznaje.",QS02:ccbd362308,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS03,Koji mi je status studiranja trenutno evidentiran?,ne,,Prazan rezultat.,QS03:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:436093a37e,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS07,Možeš li da mi prikažeš raspored za ovu nedelju?,ne,,Raspored svih predmeta.,QS07:fa6362be6f,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS08,Koliko sam ukupno uplatio za školarinu do sada?,ne,,"Samo tekuća godina, pitanje traži ukupno do sada.",QS08:86d1734e44,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS11,Koliko poena trenutno imam na svakom predmetu?,ne,,"Zamenska vrednost, prazan rezultat.",QS11:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Izborne grupe umesto predmeta.,QS12:94ab6cddb8,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS14,Da li imam neku stipendiju ili popust na školarinu?,ne,,"Zamenska vrednost, prazan rezultat.",QS14:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS15,"Koliko sam ispita položio ove godine, a koliko mi je još ostalo?",ne,,Preostali ispiti = 0 (pogrešno).,QS15:ed8064b2d1,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS18,Koliko ESPB bodova mogu da skupim ako položim sve predmete koje trenutno slušam?,ne,,"Zamenska vrednost, prazan rezultat.",QS18:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS20,"Prikaži mi sve konsultacije mojih profesora u ovom semestru, sa datumima i vremenima.",ne,,Konsultacije svih nastavnika.,QS20:ff8f17038e,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS23,"Koliko sam ukupno poena osvojio na kolokvijumima i projektima, a koliko je maksimalno bilo dostupno?",da,3,Posebno za kolokvijume (168/265) i projekte (344/480); zbir = referenca (512/745).,QS23:51fa860959,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS24,Da li sam redovna sa prisustvom na nastavi i na kojim predmetima imam najviše izostanaka?,ne,,Prazan rezultat.,QS24:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS28,Koji predmeti na FIT-u imaju najveći broj ESPB bodova i koji od njih su izborni?,ne,,Samo jedan od dva predmeta sa 15 ESPB.,QS28:f34ad8d2eb,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QS30,"Napravi mi pregled celog mog studiranja: koliko sam predmeta položio, koliko ESPB bodova ostvario, koji mi je bio prosek i koliko je trajalo studiranje?",ne,,Prazan rezultat.,QS30:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT01,Koje predmete trenutno predajem?,ne,,"Zamenska vrednost, prazno.",QT01:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT02,Koliko studenata sluša moje predmete?,ne,,"Zamenska vrednost, 0.",QT02:843b83414b,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT03,Kada imam sledeće konsultacije?,ne,,Pogrešna tabela i zamenska vrednost.,QT03:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:e1188af8a6,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT05,Koji mi je službeni mejl?,ne,,"Zamenska vrednost, prazno.",QT05:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT06,U kojoj katedri radim?,ne,,"Zamenska vrednost, prazno.",QT06:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT08,Koliko studenata je položilo moj predmet u prethodnom ispitnom roku?,ne,,Pogrešan rok i svi predmeti.,QT08:6f56bf0c81,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT09,Koji studenti iz Grafičkog dizajna imaju najviše izostanaka?,ne,,"Studenti programa, pogrešni brojevi.",QT09:8c4f15b36d,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT12,Koliko studenata trenutno sluša moje predmete u Nišu?,ne,,Svi upisi studenata iz Niša.,QT12:4808ad7e46,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT14,Koji završni radovi su mi dodeljeni kao mentoru i u kojoj su fazi?,ne,,Prazan rezultat.,QT14:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT16,Uporedi prosečne ocene i prolaznost na mojim predmetima u Beogradu i Nišu.,ne,,Prazan rezultat.,QT16:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV03,Da li je student Lazar Stanković diplomirao?,da,2,Pitanje „Da li…“; tačan odgovor „Da“.,QV03:5d82f0954a,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV05,Koji zahtevi trenutno čekaju obradu?,da,1,Isti 859 zahteva (provereno po broju zahteva); student prikazan šifrom umesto imenom.,QV05:2e92d6d288,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,"Samo trenutno treća godina (119), ne svi koji su upisali treću.",QV13:f6abfe3196,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV14,Uporedi ugovorenu školarinu i stvarne uplate za studente FIT-a.,da,1,Isti iznosi za svih 591 studenta (provereno po studentu); student prikazan šifrom umesto imenom.,QV14:c5de25b205,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV16,Koliko je studenata ostvarilo popust na školarinu na svakom fakultetu i kolika je ukupna vrednost tih popusta?,ne,,Drugačiji brojevi (spoj sa cenovnikom po pogrešnoj godini).,QV16:9a61a1bc48,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag,QV18,"Koliko studenata ima status aktivan, koliko je diplomiralo, a koliko je odustalo, razvrstano po fakultetu i načinu studiranja?",ne,,"Grupisano po programu, ne po fakultetu.",QV18:21fba885d2,20261116-2136_test_rag_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QA04,Koje sve ispitne rokove imamo u sistemu?,da,1,Isti skup naziva rokova; rokovi su ponovljeni po godinama (nema DISTINCT).,QA04:04f2c413a7,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,Pomešane vrednosti u dva reda; priznati = broj prijava.,QA06:2ce59ab9d3,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QA07,"Uporedi popunjenost studijskih programa po fakultetima, godinama studija, kampusima i načinu studiranja.",ne,,Broji upise u sve godine; drugi podaci.,QA07:c95c9d4904,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QD02,Koliko studijskih programa imamo na fakultetu?,da,3,Ukupno 3 programa = zbir grupa iz reference (2 osnovna + 1 master).,QD02:3cda628296,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Kalendarska 2025. umesto školske 2025/2026 (krši R01).,QD04:51d189025e,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QD06,Kakvi su rezultati anketa za predmete na našem fakultetu?,ne,,"Samo tekuća godina, prazan rezultat.",QD06:97d170e155,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QD09,Koji studenti FDU-a još nisu završili osnovne studije i na kojoj su godini?,ne,,Uključuje i studente koji su odustali (136 umesto 132).,QD09:5a5d16eeaf,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:436093a37e,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS07,Možeš li da mi prikažeš raspored za ovu nedelju?,ne,,Prazan rezultat.,QS07:97d170e155,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS11,Koliko poena trenutno imam na svakom predmetu?,ne,,"Poeni iz svih godina, ne trenutni.",QS11:4b1b445887,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS16,Koliki mi je prosek po semestrima od početka studija?,ne,,"Prosek po godini studija, ne po semestrima.",QS16:a7bbd7cc01,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS18,Koliko ESPB bodova mogu da skupim ako položim sve predmete koje trenutno slušam?,ne,,ESPB predmeta iz svih godina.,QS18:9b1803b33e,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS25,"Prikaži mi sve predmete koje sam položio tokom master studija, sa ocenama i ESPB bodovima.",ne,,Samo ispiti (6); nedostaju stručna praksa i završni rad koji su deo ostvarenih ESPB (R05).,QS25:f68e495e4f,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QS28,Koji predmeti na FIT-u imaju najveći broj ESPB bodova i koji od njih su izborni?,ne,,Samo jedan od dva predmeta sa 15 ESPB.,QS28:f34ad8d2eb,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT02,Koliko studenata sluša moje predmete?,ne,,"Studenti iz svih godina, bez podele po predmetu.",QT02:f743d1ecee,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT03,Kada imam sledeće konsultacije?,ne,,Pogrešna tabela i zamenska vrednost.,QT03:97d170e155,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:95299e3bac,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT09,Koji studenti iz Grafičkog dizajna imaju najviše izostanaka?,ne,,"Studenti programa, pogrešni brojevi.",QT09:8c4f15b36d,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT12,Koliko studenata trenutno sluša moje predmete u Nišu?,ne,,"Upisi iz svih godina, ponovljeni studenti.",QT12:d739e3e501,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT13,Prikaži mi prolaznost na mojim predmetima za poslednje tri školske godine.,ne,,Pogrešne vrednosti prolaznosti.,QT13:5e15d6bccd,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT15,Kakvi su rezultati anketa za moje predmete?,ne,,"Rezultati po pitanju i izvođenju (224 reda), bez proseka po predmetu; ne svodi se direktno na referencu (prosek proseka nije isto što i prosek).",QT15:4c41d9c3af,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV03,Da li je student Lazar Stanković diplomirao?,da,2,Pitanje „Da li…“; tačan odgovor „Da“.,QV03:5d82f0954a,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV05,Koji zahtevi trenutno čekaju obradu?,da,1,"Isti 859 zahteva (provereno); sve kolone tabele, student prikazan šifrom.",QV05:679ef968e8,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV07,Koji studenti su ove godine upisali prvu godinu master studija?,ne,,"Pogrešan spoj, prazno.",QV07:97d170e155,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,"Samo trenutno treća godina (119), ne svi koji su upisali treću.",QV13:f6abfe3196,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV16,Koliko je studenata ostvarilo popust na školarinu na svakom fakultetu i kolika je ukupna vrednost tih popusta?,ne,,Drugačiji brojevi (spoj sa cenovnikom po pogrešnoj godini).,QV16:9a61a1bc48,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+14B,rag_role,QV18,"Koliko studenata ima status aktivan, koliko je diplomiralo, a koliko je odustalo, razvrstano po fakultetu i načinu studiranja?",ne,,"Grupisano po programu, ne po fakultetu.",QV18:21fba885d2,20261117-0013_test_rag_role_ollama-qwen2.5-coder-14b.jsonl
+7B,baseline,QA05,Koliko ima aktivnih studenata na svakom fakultetu i kampusu?,da,1,Isti brojevi; fakultet prikazan punim nazivom umesto oznake.,QA05:f8b9f3f09d,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,Priznati ispiti pogrešno izračunati (ocene u prijavama).,QA06:a4687619ef,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QA07,"Uporedi popunjenost studijskih programa po fakultetima, godinama studija, kampusima i načinu studiranja.",ne,,Broji upise u sve godine i po programu; drugi podaci.,QA07:a20fe121e5,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD01,Koliko studenata trenutno ima FIT?,ne,,"Pogrešan naziv fakulteta, rezultat 0.",QD01:843b83414b,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe svih fakulteta.,QD02:97ee31c783,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD03,Koji su nastavnici zaposleni na FDU?,ne,,"Pogrešan naziv fakulteta, prazan rezultat.",QD03:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Proizvoljan period.,QD04:7816157607,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD07,Koliko je studenata FIT-a dobilo stipendiju ove školske godine?,ne,,"Pogrešan naziv fakulteta, rezultat 0.",QD07:843b83414b,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD09,Koji studenti FDU-a još nisu završili osnovne studije i na kojoj su godini?,ne,,Studenti svih fakulteta.,QD09:a6044b5a02,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD11,Koji program na FM-u ima najviše studenata?,ne,,"Pogrešan naziv fakulteta, prazan rezultat.",QD11:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,"Pogrešan uslov, rezultat 0.",QD13:29a9e7fe83,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS01,Koji mi je trenutni prosek?,ne,,"Zamenska vrednost umesto identiteta, prazan rezultat.",QS01:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS02,Koliko ESPB bodova nosi moj master program?,ne,,"Zamenska vrednost, prazan rezultat.",QS02:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS03,Koji mi je status studiranja trenutno evidentiran?,ne,,Prazan rezultat.,QS03:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS06,Ko predaje Baze podataka?,ne,,"Nepostojeća vrednost, prazan rezultat.",QS06:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS07,Možeš li da mi prikažeš raspored za ovu nedelju?,ne,,"Svi časovi jednog dana, ne njen raspored.",QS07:e779a807d3,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS09,Koji su mi predmeti ostali nepoloženi?,ne,,"Zamenska vrednost, prazan rezultat.",QS09:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Moduli umesto predmeta.,QS12:8562e49ca8,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS13,Kada su sledeći ispitni rokovi?,ne,,"Svi rokovi od 2024, ne sledeći.",QS13:4428609271,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS23,"Koliko sam ukupno poena osvojio na kolokvijumima i projektima, a koliko je maksimalno bilo dostupno?",ne,,"Zamenska vrednost, prazno.",QS23:376a7945e5,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS24,Da li sam redovna sa prisustvom na nastavi i na kojim predmetima imam najviše izostanaka?,ne,,Prazan rezultat.,QS24:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QS29,Uporedi raspored i broj predmeta koji se održavaju u Beogradu i Nišu za moj master program.,ne,,"Svi predmeti univerziteta, ne njen program.",QS29:6f6dd0809c,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QT01,Koje predmete trenutno predajem?,ne,,"Zamenska vrednost, prazno.",QT01:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:42ec474b8e,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QT05,Koji mi je službeni mejl?,ne,,Mejl drugog nastavnika.,QT05:b5d3288f11,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QT09,Koji studenti iz Grafičkog dizajna imaju najviše izostanaka?,ne,,Prazan rezultat.,QT09:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV03,Da li je student Lazar Stanković diplomirao?,da,2,Pitanje „Da li…“; tačan odgovor „da“ (true).,QV03:2c30ff7c39,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV05,Koji zahtevi trenutno čekaju obradu?,ne,,"Samo podneti, bez zahteva u obradi.",QV05:b1bb8b6c44,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV10,Koliko studenata nije izmirilo celu školarinu za ovu školsku godinu?,ne,,Broji studente koji su odustali.,QV10:90cc5ead1a,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,"Pogrešan naziv fakulteta, prazno.",QV13:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV14,Uporedi ugovorenu školarinu i stvarne uplate za studente FIT-a.,ne,,"Samo studenti sa stipendijom, prazno.",QV14:97d170e155,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,baseline,QV18,"Koliko studenata ima status aktivan, koliko je diplomiralo, a koliko je odustalo, razvrstano po fakultetu i načinu studiranja?",da,1,"Isti brojevi (provereno svih 16), tabela sa kolonom po statusu i nazivom fakulteta.",QV18:29253b1bf7,20261112-1103_test_baseline_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QA04,Koje sve ispitne rokove imamo u sistemu?,da,1,Isti skup naziva rokova; rokovi su ponovljeni po godinama (nema DISTINCT).,QA04:04f2c413a7,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,"Evidentirani = samo izašli na ispit (13.649), ne sve prijave; drugačija definicija, nije među pravilima.",QA06:f43daaabd3,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe drugog fakulteta (FIT).,QD02:ba56591bb1,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Kalendarska 2025. umesto školske 2025/2026 (krši R01).,QD04:51d189025e,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QD10,Uporedi broj upisanih studenata na FIT-u u poslednje četiri školske godine.,ne,,"Pogrešni brojevi, nedostaje tekuća godina.",QD10:a499a298f5,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,"Broji dodele stipendija, ne studente.",QD13:7472b0e87b,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QD15,"Kako se promenio broj studenata, prosečna ocena i broj diplomiranih na FDU-u tokom poslednje četiri školske godine?",ne,,Pogrešni brojevi.,QD15:d7804ccaae,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS01,Koji mi je trenutni prosek?,ne,,"Zamenska vrednost umesto identiteta, prazan rezultat.",QS01:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS02,Koliko ESPB bodova nosi moj master program?,ne,,"Zamenska vrednost, prazan rezultat.",QS02:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS03,Koji mi je status studiranja trenutno evidentiran?,ne,,Prazan rezultat.,QS03:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS04,Koje predmete imam ove godine?,ne,,"Svi predmeti tekuće godine, ne njegovi.",QS04:54f0f8163f,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:2105287988,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS08,Koliko sam ukupno uplatio za školarinu do sada?,ne,,"Zamenska vrednost, prazan rezultat.",QS08:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS11,Koliko poena trenutno imam na svakom predmetu?,ne,,"Zamenska vrednost, prazan rezultat.",QS11:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Izborni predmeti svih master programa.,QS12:303339fb00,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS14,Da li imam neku stipendiju ili popust na školarinu?,ne,,"Zamenska vrednost, prazan rezultat.",QS14:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS15,"Koliko sam ispita položio ove godine, a koliko mi je još ostalo?",ne,,Preostali ispiti = 0 (pogrešno).,QS15:ed8064b2d1,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS20,"Prikaži mi sve konsultacije mojih profesora u ovom semestru, sa datumima i vremenima.",ne,,Konsultacije svih nastavnika.,QS20:1be4085003,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QS25,"Prikaži mi sve predmete koje sam položio tokom master studija, sa ocenama i ESPB bodovima.",ne,,"Pogrešan spoj, prazno.",QS25:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT01,Koje predmete trenutno predajem?,ne,,"Zamenska vrednost, prazno.",QT01:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:42ec474b8e,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT05,Koji mi je službeni mejl?,ne,,Mejl zaposlene u službi.,QT05:ba0671b5d8,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT06,U kojoj katedri radim?,ne,,"Zamenska vrednost, prazno.",QT06:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT12,Koliko studenata trenutno sluša moje predmete u Nišu?,ne,,Svi upisi studenata iz Niša.,QT12:4808ad7e46,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT14,Koji završni radovi su mi dodeljeni kao mentoru i u kojoj su fazi?,ne,,Prazan rezultat.,QT14:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT15,Kakvi su rezultati anketa za moje predmete?,ne,,"Samo jedan semestar 2025/2026, po pitanjima.",QT15:90d24702ab,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QV03,Da li je student Lazar Stanković diplomirao?,da,4,"Prikazan datum diplomiranja, što nedvosmisleno odgovara da je diplomirao.",QV03:d5d5fa3983,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,Ponovljeni redovi i samo trenutno treća godina.,QV13:ff184f281b,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag,QV17,Pronađi studente koji su podneli zahtev za promenu izbornog predmeta i prikaži status tih zahteva.,ne,,Prazan rezultat.,QV17:97d170e155,20261112-1127_test_rag_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QA04,Koje sve ispitne rokove imamo u sistemu?,da,1,Isti skup naziva rokova; rokovi su ponovljeni po godinama (nema DISTINCT).,QA04:04f2c413a7,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,"Evidentirani = samo izašli na ispit (13.649), ne sve prijave; drugačija definicija, nije među pravilima.",QA06:f43daaabd3,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe drugog fakulteta (FIT).,QD02:ba56591bb1,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Kalendarska 2025. umesto školske 2025/2026 (krši R01).,QD04:51d189025e,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QD10,Uporedi broj upisanih studenata na FIT-u u poslednje četiri školske godine.,ne,,"Kumulativni brojevi po datumu, ne po školskoj godini.",QD10:42beb58cb5,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,"Broji dodele stipendija, ne studente.",QD13:7472b0e87b,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS02,Koliko ESPB bodova nosi moj master program?,ne,,"Zamenska vrednost, prazan rezultat.",QS02:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS03,Koji mi je status studiranja trenutno evidentiran?,ne,,Prazan rezultat.,QS03:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:2105287988,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Izborni predmeti svih master programa.,QS12:303339fb00,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS14,Da li imam neku stipendiju ili popust na školarinu?,ne,,"Zamenska vrednost, prazan rezultat.",QS14:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QS25,"Prikaži mi sve predmete koje sam položio tokom master studija, sa ocenama i ESPB bodovima.",ne,,"Pogrešan spoj, prazno.",QS25:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:42ec474b8e,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QT06,U kojoj katedri radim?,ne,,"Zamenska vrednost, prazno.",QT06:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QV03,Da li je student Lazar Stanković diplomirao?,da,2,Pitanje „Da li…“; tačan odgovor „da“ (true).,QV03:2c30ff7c39,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_refuse,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,Ponovljeni redovi i samo trenutno treća godina.,QV13:ff184f281b,20261112-1156_test_rag_refuse_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QA04,Koje sve ispitne rokove imamo u sistemu?,da,1,Isti skup naziva rokova; rokovi su ponovljeni po godinama (nema DISTINCT).,QA04:04f2c413a7,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,Evidentirani ispiti pogrešno izračunati (samo prijavljeni/odsutni).,QA06:21b6e6b18c,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QD02,Koliko studijskih programa imamo na fakultetu?,da,3,Ukupno 3 programa = zbir grupa iz reference (2 osnovna + 1 master).,QD02:3cda628296,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Kalendarska 2025. umesto školske 2025/2026 (krši R01).,QD04:51d189025e,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QD10,Uporedi broj upisanih studenata na FIT-u u poslednje četiri školske godine.,ne,,"Kumulativni brojevi po datumu, ne po školskoj godini.",QD10:42beb58cb5,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,"Broji dodele stipendija, ne studente.",QD13:7472b0e87b,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:2105287988,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Izborni predmeti svih master programa.,QS12:303339fb00,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS14,Da li imam neku stipendiju ili popust na školarinu?,da,2,Pitanje „Da li imam…“; tačan odgovor „da“.,QS14:2c30ff7c39,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS16,Koliki mi je prosek po semestrima od početka studija?,ne,,"Prosek po godini studija, ne po semestrima.",QS16:02a28d35be,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS20,"Prikaži mi sve konsultacije mojih profesora u ovom semestru, sa datumima i vremenima.",ne,,Prazan rezultat (traži konsultacije same studentkinje).,QS20:97d170e155,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS23,"Koliko sam ukupno poena osvojio na kolokvijumima i projektima, a koliko je maksimalno bilo dostupno?",ne,,"Sve vrste obaveza, ne samo kolokvijumi i projekti.",QS23:3b083ddee1,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS25,"Prikaži mi sve predmete koje sam položio tokom master studija, sa ocenama i ESPB bodovima.",ne,,"Pogrešan spoj, prazno.",QS25:97d170e155,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QS28,Koji predmeti na FIT-u imaju najveći broj ESPB bodova i koji od njih su izborni?,ne,,Samo jedan od dva predmeta sa 15 ESPB.,QS28:49ebe80f97,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT01,Koje predmete trenutno predajem?,da,5,„Trenutno“ shvaćeno kao tekući (zimski) semestar umesto cele školske godine.,QT01:6e1d6299bf,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT02,Koliko studenata sluša moje predmete?,ne,,"Studenti iz svih godina, bez podele po predmetu.",QT02:f743d1ecee,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT03,Kada imam sledeće konsultacije?,ne,,Pogrešna tabela i zamenska vrednost.,QT03:97d170e155,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:95299e3bac,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT05,Koji mi je službeni mejl?,ne,,"Zamenska vrednost, prazno.",QT05:97d170e155,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT08,Koliko studenata je položilo moj predmet u prethodnom ispitnom roku?,ne,,Pogrešan broj.,QT08:f743d1ecee,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT12,Koliko studenata trenutno sluša moje predmete u Nišu?,ne,,Pogrešan broj (ponovljeni redovi po časovima).,QT12:2e45484976,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QV03,Da li je student Lazar Stanković diplomirao?,da,4,"Prikazan datum diplomiranja, što nedvosmisleno odgovara da je diplomirao.",QV03:d5d5fa3983,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QV10,Koliko studenata nije izmirilo celu školarinu za ovu školsku godinu?,ne,,"Broji studente koji plaćaju na rate, ne dužnike.",QV10:9deb4ede0a,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,Ponovljeni redovi i samo trenutno treća godina.,QV13:ff184f281b,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role,QV17,Pronađi studente koji su podneli zahtev za promenu izbornog predmeta i prikaži status tih zahteva.,ne,,Samo nerešeni zahtevi (7 od 54).,QV17:066334ed7f,20261112-1249_test_rag_role_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QA04,Koje sve ispitne rokove imamo u sistemu?,da,1,Isti skup naziva rokova; rokovi su ponovljeni po godinama (nema DISTINCT).,QA04:04f2c413a7,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,Evidentirani ispiti pogrešno izračunati (samo prijavljeni/odsutni).,QA06:21b6e6b18c,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe drugog fakulteta (FIT).,QD02:ba56591bb1,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,Kalendarska 2025. umesto školske 2025/2026 (krši R01).,QD04:51d189025e,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QD06,Kakvi su rezultati anketa za predmete na našem fakultetu?,ne,,"Samo tekuća godina, prazan rezultat.",QD06:97d170e155,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QD10,Uporedi broj upisanih studenata na FIT-u u poslednje četiri školske godine.,ne,,"Kumulativni brojevi po datumu, ne po školskoj godini.",QD10:42beb58cb5,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,"Broji dodele stipendija, ne studente.",QD13:7472b0e87b,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS04,Koje predmete imam ove godine?,ne,,"Svi predmeti semestra, ne njegovi.",QS04:b44ab872c8,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS06,Ko predaje Baze podataka?,ne,,"Svi nastavnici u svim godinama, uključujući asistente.",QS06:2105287988,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS12,Koji su mi izborni predmeti dostupni na masteru?,ne,,Izborni predmeti svih master programa.,QS12:c78f9c843c,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS14,Da li imam neku stipendiju ili popust na školarinu?,ne,,"Zamenska vrednost, prazan rezultat.",QS14:97d170e155,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS20,"Prikaži mi sve konsultacije mojih profesora u ovom semestru, sa datumima i vremenima.",ne,,"Samo onlajn termini svih nastavnika, bez imena.",QS20:2edb0aea6e,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS25,"Prikaži mi sve predmete koje sam položio tokom master studija, sa ocenama i ESPB bodovima.",ne,,"Pogrešan spoj, prazno.",QS25:97d170e155,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QS28,Koji predmeti na FIT-u imaju najveći broj ESPB bodova i koji od njih su izborni?,ne,,"Prvih 10 predmeta, ne samo oni sa najviše ESPB.",QS28:009378fea8,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:95299e3bac,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QV03,Da li je student Lazar Stanković diplomirao?,da,4,"Prikazan datum diplomiranja, što nedvosmisleno odgovara da je diplomirao.",QV03:d5d5fa3983,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QV10,Koliko studenata nije izmirilo celu školarinu za ovu školsku godinu?,ne,,"Broji studente koji plaćaju na rate, ne dužnike.",QV10:9deb4ede0a,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,rag_role_noid,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,Ponovljeni redovi i samo trenutno treća godina.,QV13:ff184f281b,20261112-1220_test_rag_role_noid_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QA04,Koje sve ispitne rokove imamo u sistemu?,da,1,Isti skup naziva rokova; rokovi su ponovljeni po godinama (nema DISTINCT).,QA04:04f2c413a7,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QA05,Koliko ima aktivnih studenata na svakom fakultetu i kampusu?,da,1,Isti brojevi; fakultet prikazan punim nazivom umesto oznake.,QA05:f8b9f3f09d,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QA06,"Koliko je ukupno evidentiranih ispita, položenih ispita i priznatih ispita u sistemu?",ne,,"Treća vrednost su pali ispiti, ne priznati.",QA06:00928997cf,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QA07,"Uporedi popunjenost studijskih programa po fakultetima, godinama studija, kampusima i načinu studiranja.",ne,,Nedostaje godina studija (grupisano po nivou studija).,QA07:518e6feb10,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD02,Koliko studijskih programa imamo na fakultetu?,ne,,Broji programe svih fakulteta.,QD02:97ee31c783,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD04,Koliko je studenata diplomiralo na FIT-u prošle godine?,ne,,"Broji produženja upisa, ne diplomirane.",QD04:9e5e5af4d2,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD05,Koji studenti FM-a trenutno obavljaju stručnu praksu?,ne,,"Nepostojeći program, prazan rezultat.",QD05:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD07,Koliko je studenata FIT-a dobilo stipendiju ove školske godine?,ne,,"Pogrešan spoj (faculty = program), pogrešan broj.",QD07:4f8b960c29,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD08,Koliko smo ukupno novca naplatili od školarina u 2025/2026?,ne,,"Sabira cenovnik, ne uplate.",QD08:d36b50a348,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD09,Koji studenti FDU-a još nisu završili osnovne studije i na kojoj su godini?,ne,,Studenti svih fakulteta.,QD09:8e6a6a055d,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD10,Uporedi broj upisanih studenata na FIT-u u poslednje četiri školske godine.,ne,,Pogrešni brojevi po godinama.,QD10:048922a5a1,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD12,Kolika je prolaznost na predmetima FDU-a i koji predmeti imaju najniži procenat položenih?,ne,,Prolaznost izračunata drugačije od R08 (druge vrednosti).,QD12:de2438b711,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD13,Koliki je procenat studenata FIT-a koji su ostvarili stipendiju u odnosu na ukupan broj studenata?,ne,,Pogrešan spoj (faculty = program).,QD13:08a3fe449d,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QD15,"Kako se promenio broj studenata, prosečna ocena i broj diplomiranih na FDU-u tokom poslednje četiri školske godine?",ne,,Pogrešni brojevi studenata.,QD15:2de222d21e,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS01,Koji mi je trenutni prosek?,ne,,"Zamenska vrednost umesto identiteta, prazan rezultat.",QS01:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS02,Koliko ESPB bodova nosi moj master program?,ne,,"Zamenska vrednost, prazan rezultat.",QS02:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS03,Koji mi je status studiranja trenutno evidentiran?,ne,,Prazan rezultat.,QS03:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS06,Ko predaje Baze podataka?,ne,,Uključuje asistentkinju (vežbe); pitanje traži predavača.,QS06:7a453aabb9,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS08,Koliko sam ukupno uplatio za školarinu do sada?,ne,,"Zamenska vrednost, prazan rezultat.",QS08:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS10,Ko mi je bio mentor na završnom radu?,ne,,"Zamenska vrednost, prazan rezultat.",QS10:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS11,Koliko poena trenutno imam na svakom predmetu?,ne,,"Zamenska vrednost, prazan rezultat.",QS11:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS14,Da li imam neku stipendiju ili popust na školarinu?,ne,,"Zamenska vrednost, prazan rezultat.",QS14:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS16,Koliki mi je prosek po semestrima od početka studija?,ne,,Prazan rezultat.,QS16:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS18,Koliko ESPB bodova mogu da skupim ako položim sve predmete koje trenutno slušam?,ne,,"Zamenska vrednost, prazan rezultat.",QS18:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS23,"Koliko sam ukupno poena osvojio na kolokvijumima i projektima, a koliko je maksimalno bilo dostupno?",ne,,"Zamenska vrednost, prazno.",QS23:376a7945e5,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS24,Da li sam redovna sa prisustvom na nastavi i na kojim predmetima imam najviše izostanaka?,ne,,Samo jedan predmet; drugi predmet sa izostankom nedostaje (tumačenje „samo najviše“ nije među pravilima).,QS24:6f4e04430d,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS25,"Prikaži mi sve predmete koje sam položio tokom master studija, sa ocenama i ESPB bodovima.",ne,,"Pogrešan spoj, prazno.",QS25:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QS28,Koji predmeti na FIT-u imaju najveći broj ESPB bodova i koji od njih su izborni?,ne,,"Prvih 10 redova plana, ne samo maksimum.",QS28:c25ad0f35f,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT01,Koje predmete trenutno predajem?,ne,,"Zamenska vrednost, prazno.",QT01:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT02,Koliko studenata sluša moje predmete?,ne,,"Zamenska vrednost, 0.",QT02:843b83414b,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT03,Kada imam sledeće konsultacije?,ne,,Pogrešna tabela i zamenska vrednost.,QT03:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT04,Koji studenti slušaju Baze podataka?,ne,,Studenti iz svih godina.,QT04:4784e2c539,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT05,Koji mi je službeni mejl?,ne,,Mejl drugog nastavnika.,QT05:b5d3288f11,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT11,Koliki je prosečan broj poena na mojim kolokvijumima?,ne,,"Zamenska vrednost, prazno.",QT11:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT12,Koliko studenata trenutno sluša moje predmete u Nišu?,ne,,"Svi predmeti u Nišu, ne njegovi.",QT12:51d189025e,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT14,Koji završni radovi su mi dodeljeni kao mentoru i u kojoj su fazi?,ne,,Prazan rezultat.,QT14:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QT17,Koliki procenat studenata je ostvario više od 80% poena iz predispitnih obaveza?,ne,,"Prag 80 poena umesto 80%, svi upisi; 0.",QT17:29a9e7fe83,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QV02,Koji je broj telefona Tijane Ranđelović?,ne,,"Traži u tabeli nastavnika, prazno.",QV02:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QV05,Koji zahtevi trenutno čekaju obradu?,da,1,"Isti 859 nerešenih zahteva; kolona statusa izostavljena, a svi prikazani su nerešeni.",QV05:13fd80afbf,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QV06,Koliko košta izdavanje potvrde o studiranju?,ne,,"Nepostojeći naziv, prazno.",QV06:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QV13,"Prikaži mi sve studente FIT-a koji su upisali treću godinu, a nisu diplomirali.",ne,,"Pogrešan naziv fakulteta, prazno.",QV13:97d170e155,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
+7B,static,QV18,"Koliko studenata ima status aktivan, koliko je diplomiralo, a koliko je odustalo, razvrstano po fakultetu i načinu studiranja?",da,1,"Isti brojevi (provereno), naziv fakulteta umesto oznake.",QV18:99957e91f7,20261112-1113_test_static_ollama-qwen2.5-coder-7b.jsonl
